@@ -1,343 +1,107 @@
-<!DOCTYPE html>
-<html lang="cs" data-lang="cs">
+<!doctype html>
+<html lang="cs">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Šalina Simulator</title>
-<meta name="description" content="Řiď šalinu skutečným Brnem. Brzy zdarma na PC. / Drive the šalina through real Brno. Coming free to PC.">
-<meta property="og:title" content="Šalina Simulator">
-<meta property="og:description" content="Řiď šalinu skutečným Brnem. Brzy zdarma na PC.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Šalina Simulator — Brno znáš. Teď ho řiď.</title>
+<meta name="description" content="Usedni za řízení legendární T3. 12 brněnských linek a kariéra řidiče. Nezávislá hra pro Windows.">
+<meta name="theme-color" content="#061523">
+<meta property="og:title" content="Šalina Simulator — Brno znáš. Teď ho řiď.">
+<meta property="og:description" content="Za řízením Tatry T3 po 12 brněnských linkách. Prozkoumej zastávky a podívej se na záběry ze hry.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://salinasimulator.cz/">
-<meta property="og:site_name" content="Šalina Simulator">
 <meta property="og:locale" content="cs_CZ">
-<meta property="og:locale:alternate" content="en_US">
-<meta property="og:image" content="https://salinasimulator.cz/media/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Šalina Simulator">
+<meta property="og:image" content="https://salinasimulator.cz/media/social.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Červená Tatra T3 pod Petrovem při západu slunce">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#05243A">
-<link rel="canonical" href="https://salinasimulator.cz/">
-<link rel="icon" href="media/favicon.png">
-<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
-<link href="fonts.css" rel="stylesheet">
-<style>
-:root{color-scheme:light;--cream:#FCEBC7;--paper:#FFF8EA;--navy:#05243A;--navy2:#0B3350;--red:#D7191A;--red2:#B01212;--sun:#F7A006;--ink:var(--navy);--sh:5px 5px 0 var(--navy)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
-html[data-lang=cs] [lang=en],html[data-lang=en] [lang=cs]{display:none!important}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-style:italic;font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(32px,6vw,52px)}
-h3{font-size:22px;font-weight:800}
-p{margin:0 0 .8em}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-section{padding:72px 0}
-.preview{background:var(--sun);color:var(--navy);text-align:center;font-size:13px;font-weight:600;padding:6px 12px}
-
-/* header */
-header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--cream);border-bottom:3px solid var(--navy)}
-header .wrap{display:flex;align-items:center;gap:18px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-style:italic;font-weight:900;font-size:19px}
-.brand img{width:40px;height:40px}
-nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}
-nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
-.lang{display:flex;border:2px solid var(--cream);border-radius:999px;overflow:hidden}
-.lang button{all:unset;cursor:pointer;padding:6px 11px;font-weight:800;font-size:13px;min-height:22px}
-.lang button[aria-pressed=true]{background:var(--cream);color:var(--navy)}
-.lang button:focus-visible{outline:3px solid var(--sun)}
-@media (max-width:760px){nav{display:none}.lang{margin-left:auto}}
-
-/* hero */
-.hero{background:var(--navy);color:var(--cream);padding:40px 0 64px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:min(70vw,620px);aspect-ratio:1;border-radius:50%;background:var(--sun);right:-12%;top:-30%;opacity:.95}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
-.hero .logo{width:min(100%,340px);margin:0 auto 18px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
-.hero h1{font-size:clamp(30px,4.4vw,48px);margin-bottom:10px}
-.hero .sub{font-size:15px;opacity:.85;margin-bottom:22px}
-.screen{position:relative;border:4px solid var(--cream);border-radius:18px;overflow:hidden;box-shadow:8px 8px 0 var(--red);transform:rotate(1.5deg);background:#000;aspect-ratio:16/9}
-.screen video{width:100%;height:100%;object-fit:cover;display:block}
-.screen .tag{position:absolute;left:12px;bottom:12px;background:var(--sun);color:var(--navy);font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px;border:2px solid var(--navy)}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hero{text-align:center}.hero .logo{width:min(56vw,220px);margin-bottom:12px}.hero{padding-top:24px}.screen{transform:rotate(-1deg)}.btns{justify-content:center}}
-
-/* buttons */
-.btns{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 22px;border-radius:14px;border:3px solid var(--navy);font:800 17px/1.2 Archivo,sans-serif;text-decoration:none;cursor:pointer;box-shadow:var(--sh);transition:transform .1s,box-shadow .1s;text-align:center}
-.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--navy)}
-.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--navy)}
-.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.btn.red{background:var(--red);color:#fff}
-.btn.cream{background:var(--cream);color:var(--navy)}
-.btn.soon{background:#cfc6b3;color:#5b5a55;border-color:#5b5a55;box-shadow:5px 5px 0 #5b5a55;cursor:not-allowed;flex-direction:column;gap:0}
-.btn.soon small{font-weight:600;font-size:13px}
-.btn.soon:hover,.btn.soon:active{transform:none;box-shadow:5px 5px 0 #5b5a55}
-.hero .btn{border-color:var(--cream);box-shadow:5px 5px 0 var(--cream)}
-.hero .btn.red:hover{box-shadow:6px 6px 0 var(--cream)}.hero .btn.red:active{box-shadow:1px 1px 0 var(--cream)}
-.note{font-size:15px;margin-top:14px;opacity:.9;max-width:520px}
-.hero .note{margin-left:auto;margin-right:auto}
-@media (min-width:861px){.hero .note{margin-left:0}}
-.phone-only{display:none}
-@media (pointer:coarse),(max-width:760px){.phone-only{display:inline-flex}}
-.small{font-size:13px;opacity:.8;margin-top:16px}
-
-/* rail divider */
-.rail{height:22px;background:
- linear-gradient(var(--navy),var(--navy)) 0 5px/100% 4px no-repeat,
- linear-gradient(var(--navy),var(--navy)) 0 13px/100% 4px no-repeat,
- repeating-linear-gradient(90deg,#8a5a2b 0 10px,transparent 10px 34px) 0 2px/100% 18px no-repeat;
- background-color:var(--cream)}
-
-/* game */
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:34px 0 44px}
-.card{background:var(--paper);border:3px solid var(--navy);border-radius:18px;padding:22px;box-shadow:var(--sh)}
-.card:nth-child(2){transform:rotate(-1deg)}.card:nth-child(3){transform:rotate(.8deg)}
-.plate{display:inline-grid;place-items:center;min-width:52px;height:44px;padding:0 10px;border-radius:10px;background:var(--sun);border:3px solid var(--navy);font:900 22px/1 Archivo,sans-serif;font-style:italic;margin-bottom:14px}
-.card p{margin:8px 0 0}
-@media (max-width:860px){.cards{grid-template-columns:1fr}.card{transform:none!important}}
-
-.line{list-style:none;margin:16px 0 0;padding:0;display:flex;position:relative}
-.line::before{content:"";position:absolute;left:0;right:0;top:11px;height:6px;background:var(--red);border-radius:3px}
-.line li{flex:1;position:relative;padding-top:34px;font-weight:700;font-size:14px;line-height:1.25;padding-right:6px}
-.line li::before{content:"";position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--paper);border:4px solid var(--navy)}
-.line li:last-child::before{background:var(--sun)}
-@media (max-width:860px){.line{flex-direction:column;gap:14px;padding-left:6px}.line::before{left:14px;right:auto;top:8px;bottom:8px;width:6px;height:auto}.line li{padding:0 0 0 40px}.line li::before{left:6px}}
-
-.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 18px;margin:0 -6px;scrollbar-width:thin}
-.gallery figure{flex:0 0 min(84%,620px);scroll-snap-align:start;margin:0;background:var(--paper);border:3px solid var(--navy);border-radius:16px;overflow:hidden;box-shadow:var(--sh);cursor:zoom-in}
-.gallery img{aspect-ratio:16/9;object-fit:cover;width:100%}
-.gallery figcaption{padding:10px 14px;font-weight:700;font-size:15px}
-.gnav{display:flex;gap:12px;justify-content:flex-end;margin-top:4px}
-.gnav button{width:48px;height:48px;border-radius:50%;border:3px solid var(--navy);background:var(--sun);font:900 20px Archivo;cursor:pointer;box-shadow:3px 3px 0 var(--navy);color:var(--navy)}
-.gnav button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.gtop{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-dialog{border:4px solid var(--cream);border-radius:14px;padding:0;background:#000;max-width:min(96vw,1600px)}
-dialog::backdrop{background:rgba(5,36,58,.88)}
-dialog img{width:100%;height:auto}
-dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:3px solid var(--navy);background:var(--cream);font:900 20px Archivo;cursor:pointer;color:var(--navy)}
-
-/* about + coffee */
-.about{background:var(--sun)}
-.about .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:center}
-.about p{font-size:19px;max-width:60ch}
-.qrbox{background:var(--paper);border:4px solid var(--navy);border-radius:22px;padding:22px;box-shadow:8px 8px 0 var(--navy);text-align:center;transform:rotate(2deg)}
-.qrbox img{width:100%;max-width:260px;margin:12px auto}
-.qrbox h3{font-size:26px}
-.qrbox .tiny{font-size:13px;opacity:.85;margin:0}
-.about{position:relative;overflow:hidden;padding-bottom:210px}
-.wall{position:absolute;right:max(3%,calc((100% - 1180px)/2 + 10px));bottom:18px;transform:rotate(-7deg);font-family:Caveat,cursive;color:var(--navy);opacity:.55;mix-blend-mode:multiply;cursor:pointer;user-select:none;line-height:1;text-align:right;transition:opacity .2s}
-.wall:hover{opacity:.8}
-.wall b{display:block;font-size:36px;font-weight:700;letter-spacing:.01em}
-.wall b::after{content:"";display:block;height:9px;margin:2px 26px 0 4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C40 1 70 9 110 4 S170 2 198 7' fill='none' stroke='%2305243A' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.wall small{display:block;max-width:430px;margin-left:auto;font-size:19px;line-height:1.1;font-weight:700;margin-top:8px;transform:rotate(2deg)}
-.wall .run{font-size:16px;margin-top:8px;transform:none;text-align:left;padding-left:30px}
-.wall .arrow{position:absolute;right:-6px;top:-62px;width:46px;height:54px;color:var(--navy)}
-@media (max-width:860px){.about{padding-bottom:64px}.wall{position:relative;right:auto;bottom:auto;width:fit-content;max-width:92%;margin:56px auto 0}.wall b{font-size:30px}.wall .arrow{right:10px;top:-50px}}
-@media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:30px}.qrbox{max-width:360px;margin:0 auto;transform:rotate(-1deg)}}
-
-.aimsg{margin-top:26px;background:var(--navy);color:var(--cream);border-radius:18px;padding:20px 22px;box-shadow:6px 6px 0 rgba(5,36,58,.35);max-width:640px;position:relative}
-.aimsg::after{content:"";position:absolute;left:34px;bottom:-14px;border:14px solid transparent;border-top-color:var(--navy);border-bottom:0}
-.aimsg .from{display:block;font-size:13px;font-weight:800;color:var(--sun);margin-bottom:8px}
-.about .aimsg p{font-size:17px;margin:0 0 .7em}
-.about .aimsg .sig{font-weight:800;margin:0;color:var(--sun)}
-.status{display:grid;gap:7px;margin:12px 0 2px;text-align:left;font-size:13px;font-weight:800}
-.status .row{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:10px}
-.status i{display:block;height:12px;border:2px solid var(--navy);border-radius:6px;background:linear-gradient(90deg,var(--red) var(--w),transparent var(--w))}
-.status b{color:var(--red)}
-
-/* contact */
-.contact{text-align:center}
-.contact p{font-size:19px;max-width:56ch;margin:16px auto 26px}
-.contact .btns{justify-content:center}
-.mailtext{font-weight:800;font-size:clamp(18px,4vw,26px);word-break:break-all;margin:18px 0 0}
-
-/* footer */
-footer{background:var(--navy);color:var(--cream);padding:60px 0 36px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:48px}
-footer h2{font-size:36px;margin-bottom:18px}
-details{border-top:2px solid rgba(252,235,199,.3);padding:14px 0}
-details:last-of-type{border-bottom:2px solid rgba(252,235,199,.3)}
-summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
-summary::after{content:"+";font-size:24px;line-height:1;color:var(--sun)}
-details[open] summary::after{content:"–"}
-summary:focus-visible{outline:3px solid var(--sun)}
-details p{margin:10px 0 0;opacity:.9}
-.social{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.social .btn{border-color:var(--cream);box-shadow:5px 5px 0 var(--cream);width:100%;max-width:320px}
-.fine{grid-column:1/-1;font-size:13px;opacity:.75;border-top:2px solid rgba(252,235,199,.2);padding-top:20px;display:flex;flex-wrap:wrap;gap:8px 24px}
-@media (max-width:860px){footer .wrap{grid-template-columns:1fr}}
-
-.flake{position:fixed;top:-12px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.9);pointer-events:none;z-index:60;animation:fall linear forwards}
-@keyframes fall{to{transform:translate(var(--dx),110vh)}}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140%);opacity:0;visibility:hidden;background:var(--navy);color:var(--cream);border:3px solid var(--cream);padding:12px 20px;border-radius:12px;font-weight:800;z-index:50;transition:transform .25s;max-width:92vw;text-align:center}
-.toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
-</style>
+<link rel="icon" href="media/favicon.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preload" href="media/brno.jpg" as="image">
+<link rel="stylesheet" href="layout.css">
+<script src="routes.js" defer></script><script src="main.js" defer></script>
 </head>
-<body>
-
-<header>
- <div class="wrap">
-  <a class="brand" href="#top"><img src="media/logo.webp" alt="">Šalina Simulator</a>
-  <nav>
-   <a href="#hra"><span lang="cs">Hra</span><span lang="en">The game</span></a>
-   <a href="#kafe"><span lang="cs">Lístek</span><span lang="en">Ticket</span></a>
-   <a href="#napis"><span lang="cs">Napiš mi</span><span lang="en">Write to me</span></a>
-  </nav>
-  <div class="lang" role="group" aria-label="Jazyk / Language">
-   <button type="button" data-set="cs" aria-pressed="true">CZ</button>
-   <button type="button" data-set="en" aria-pressed="false">EN</button>
-  </div>
- </div>
-</header>
-
-<main id="top">
+<body data-download="">
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<symbol id="tram" viewBox="0 0 40 48"><path d="M12 2h16M20 2l8 5-8 5-8-5zM9 39l-5 7m27-7 5 7M7 43h26"/><rect x="4" y="12" width="32" height="27" rx="6"/><path d="M4 29h32M4 18h32M20 18v11M10 34h2m16 0h2"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.6 12.6C-2 6.4 6.4-.8 12 5.9 17.6-.8 26 6.4 20.4 12.6Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+<symbol id="swapIcon" viewBox="0 0 24 24"><path d="M3 8h18l-5-5M21 16H3l5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+<symbol id="window" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></symbol>
+</defs></svg>
+<header id="top"><div class="wrap bar">
+<a class="brand" href="#top"><svg><use href="#tram"/></svg><span>ŠALINA<small>SIMULATOR</small></span></a>
+<nav id="primary"><a href="#hra" data-en="The game">O hře</a><a href="#linky" data-en="Routes">Linky</a><a href="#galerie" data-en="Gallery">Galerie</a><a href="#faq">FAQ</a></nav>
+<div class="tools"><div class="lang"><button data-lang="cs" aria-pressed="true">CZ</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
+<a class="support" href="#podpora"><svg><use href="#heart"/></svg><span data-en="Support">Podpořit</span></a>
+<button id="menu" aria-controls="primary" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+</div></header>
+<main>
 <section class="hero">
- <div class="wrap">
-  <div>
-   <img class="logo" src="media/logo.webp" alt="Šalina Simulator" width="720" height="720">
-   <h1><span lang="cs">Řiď šalinu skutečným Brnem. Brzy zdarma na PC.</span><span lang="en">Drive the šalina through real Brno. Coming free to PC.</span></h1>
-   <p class="sub" lang="en">Šalina is Brno slang for a tram.</p>
-   <div class="btns">
-    <span class="btn soon" aria-disabled="true">
-     <span lang="cs">Stáhnout pro Windows</span><span lang="en">Download for Windows</span>
-     <small><span lang="cs">už brzy</span><span lang="en">coming soon</span></small>
-    </span>
-    <a class="btn red" href="https://www.instagram.com/salina.brno.simulator/" target="_blank" rel="noopener"><span lang="cs">Sleduj na Instagramu</span><span lang="en">Follow on Instagram</span></a>
-    <button type="button" class="btn cream phone-only" data-copy="link"><span lang="cs">Zkopírovat odkaz</span><span lang="en">Copy the link</span></button>
-   </div>
-   <p class="note"><span lang="cs">Hru pořád stavím, sám a po večerech. Až bude hotová, najdeš ji tady. Na Instagramu se to dozvíš první.</span><span lang="en">I'm still building it, on my own, in the evenings. When it's ready, it'll be right here. You'll hear it first on Instagram.</span></p>
-  </div>
-  <div class="screen">
-   <video id="hv" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-label="Gameplay">
-    <source src="media/hero.webm" type="video/webm">
-    <source src="media/hero.mp4" type="video/mp4">
-   </video>
-  </div>
- </div>
+<div class="scene"></div>
+<div class="wrap lead">
+<div class="eyebrow"><i></i><span data-en="In development">Ve vývoji</span><b></b><svg><use href="#window"/></svg> Windows PC</div>
+<h1><span data-en="Know Brno?">Brno znáš.</span><em data-en="Now drive it.">Teď ho řiď.</em></h1>
+<p data-en="Take the controls of a classic Tatra T3. Drive 12 tram lines across Brno and build a career, one shift at a time.">Usedni za řízení legendární Tatry T3. Projeď 12 brněnských linek a vybuduj si kariéru řidiče šaliny.</p>
+<div class="buttons"><button class="btn gold" id="watch" aria-haspopup="dialog"><svg><use href="#play"/></svg><span data-en="Watch gameplay">Ukázka ze hry</span></button>
+<a class="btn outline" href="https://www.instagram.com/salina.brno.simulator/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span data-en="Follow development">Sleduj vývoj</span></a></div>
+<div class="release" data-en="Coming soon · Free for Windows">Již brzy · Zdarma pro Windows</div>
+</div>
 </section>
-<div class="rail" aria-hidden="true"></div>
-
-<section id="hra">
- <div class="wrap">
-  <h2><span lang="cs">Co tě čeká</span><span lang="en">What you'll do</span></h2>
-  <div class="cards">
-   <div class="card"><span class="plate">12</span><h3><span lang="cs">Skutečné linky</span><span lang="en">Real lines</span></h3><p><span lang="cs">Jezdi 12 skutečných brněnských tramvajových linek, ve dne i v noci.</span><span lang="en">Drive 12 real Brno tram lines, day and night.</span></p></div>
-   <div class="card"><span class="plate">IDS</span><h3><span lang="cs">Jízdní řád</span><span lang="en">The timetable</span></h3><p><span lang="cs">Drž se jízdního řádu podle skutečného IDS JMK a zastav přesně na značce.</span><span lang="en">Keep to timetables based on the real IDS JMK schedule, and stop on the mark.</span></p></div>
-   <div class="card"><span class="plate">★</span><h3><span lang="cs">Kariéra</span><span lang="en">Your career</span></h3><p><span lang="cs">Začneš jako brigádník a vypracuješ se až na specialistu na špičku.</span><span lang="en">Start as a temp driver and work your way up to rush hour specialist.</span></p></div>
-  </div>
-  <h3><span lang="cs">Tvoje trasa</span><span lang="en">Your route</span></h3>
-  <ol class="line" id="career"></ol>
-
-  <div class="gtop" style="margin-top:64px">
-   <h2><span lang="cs">Ze hry</span><span lang="en">From the game</span></h2>
-   <div class="gnav"><button type="button" id="gp" aria-label="Předchozí / Previous">‹</button><button type="button" id="gn" aria-label="Další / Next">›</button></div>
-  </div>
-  <div class="gallery" id="gal" tabindex="0"></div>
- </div>
+<div class="trackbar"><div class="wrap"><a href="#hra"><strong>01</strong><span data-en="First shift">První směna</span></a><a href="#linky"><strong>02</strong><span data-en="Routes">Síť linek</span></a><a href="#galerie"><strong>03</strong><span data-en="Gallery">Galerie</span></a><a href="#podpora"><strong>04</strong><span data-en="Support">Podpora</span></a></div></div>
+<section class="wrap section split" id="hra">
+<div><div class="label" data-en="01 / Behind the controls">01 / Za řízením</div>
+<h2 data-en="Your first shift.">První směna.</h2>
+<div class="steps"></div></div>
+<div class="storyFrame"><button class="photo" id="storyPhoto"><img src="media/shot-02.webp" alt="" loading="lazy"><svg><use href="#expand"/></svg></button><div id="source" aria-live="polite"></div></div>
 </section>
-<div class="rail" aria-hidden="true"></div>
-
-<section class="about" id="kafe">
- <div class="wrap">
-  <div>
-   <h2><span lang="cs">Dělá to jeden člověk</span><span lang="en">Made by one person</span></h2>
-   <p style="margin-top:20px"><span lang="cs">Ahoj, jsem Jakub z Brna. Šalina Simulator dělám úplně sám: hru, tenhle web i celé promo na Instagramu. Všechno s pomocí Googlu a AI. Proč? Upřímně nevím, prostě mě to baví a zajímá mě, co se s tím dá dokázat.</span><span lang="en">Hi, I'm Jakub from Brno. I make Šalina Simulator completely on my own: the game, this website and all the promo on Instagram. All of it with Google and AI. Why? Honestly, no idea. I just enjoy it, and I'm curious how far it can go.</span></p>
-   <div class="aimsg">
-    <span class="from"><span lang="cs">Zpráva od AI, která postavila tenhle web</span><span lang="en">A message from the AI that built this site</span></span>
-    <p><span lang="cs">Já běžím na tokenech. Jakub běží na rohlících, kafi a lístcích na šalinu. Když dojdou tokeny mně, přestanu psát kód. Když dojdou rohlíky jemu, nedojede do práce, nevydělá na tokeny a jsme zpátky u mě. Vidíte ten problém.</span><span lang="en">I run on tokens. Jakub runs on bread rolls, coffee and tram tickets. If I run out of tokens, I stop writing code. If he runs out of rolls, he can't get to work, can't pay for tokens, and we're back to me. You see the problem.</span></p>
-    <p><span lang="cs">Jakub mi to řekl jasně: „Hra je zdarma a zdarma zůstane.“ Platí. Hra je zdarma. O krmení člověka ale nepadlo ani slovo. Tak jsem sem dal QR kód.</span><span lang="en">Jakub was very clear: "The game is free and stays free." Fair. The game is free. But nobody said anything about feeding the human. So I put a QR code here.</span></p>
-    <p class="sig"><span lang="cs">Našel jsem kličku. – AI</span><span lang="en">Found the loophole. – AI</span></p>
-   </div>
-  </div>
-  <div class="qrbox">
-   <h3><span lang="cs">Nakrm mého člověka</span><span lang="en">Feed my human</span></h3>
-   <div class="status" aria-label="Stav člověka / Human status">
-    <div class="row"><span><span lang="cs">Energie</span><span lang="en">Energy</span></span><i style="--w:23%"></i></div>
-    <div class="row"><span><span lang="cs">Tokeny</span><span lang="en">Tokens</span></span><i style="--w:9%"></i></div>
-    <div class="row"><span><span lang="cs">Lístek</span><span lang="en">Ticket</span></span><b><span lang="cs">chybí</span><span lang="en">missing</span></b></div>
-   </div>
-   <img src="media/qr.svg" alt="QR kód: revolut.me/jakubyouv" width="260" height="260">
-   <p class="tiny"><span lang="cs">Omlouvám se za litevský IBAN, není to podvod, jen Revolut. Díky!</span><span lang="en">Sorry for the Lithuanian IBAN, it's not a scam, it's just Revolut. Thanks!</span></p>
-  </div>
- </div>
- <div class="wall" id="psst"><svg class="arrow" viewBox="0 0 60 70" aria-hidden="true"><path d="M8 66 C14 40 30 22 50 8 M50 8 L34 10 M50 8 L46 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b><span lang="cs">Jsou Vánoce. Kupte mu lístek!</span><span lang="en">It's Christmas. Buy him a ticket!</span></b><small><span lang="cs">Jakub sice zakázal vánoční citové vydírání, ale celý web dělám já a on netuší, jak to odsud smazat. Haha. Zkoušel to třikrát. – AI</span><span lang="en">Jakub did ban Christmas guilt-tripping, but I build this whole site and he has no idea how to delete this. Haha. He's tried three times. – AI</span></small><small class="run"><span lang="cs">(někdo jde!)</span><span lang="en">(someone's coming!)</span></small></div>
-</section>
-<div class="rail" aria-hidden="true"></div>
-
-<section class="contact" id="napis">
- <div class="wrap">
-  <h2><span lang="cs">Napiš mi</span><span lang="en">Write to me</span></h2>
-  <p><span lang="cs">Máš otázku nebo jsi našel chybu? Napiš mi. Odpovídám sám, takže to někdy chvíli trvá, ale přečtu všechno.</span><span lang="en">Got a question or found a bug? Write to me. I answer myself, so it can take a while, but I read everything.</span></p>
-  <div class="btns">
-   <a class="btn red" id="mail" href="#napis"><span lang="cs">Napsat e-mail</span><span lang="en">Send an email</span></a>
-   <button type="button" class="btn cream" data-copy="mail"><span lang="cs">Zkopírovat adresu</span><span lang="en">Copy address</span></button>
-  </div>
-  <p class="mailtext" id="mailtext"></p>
- </div>
-</section>
+<section id="linky" class="paper"><div class="wrap section">
+<div class="label" data-en="02 / The network in the game">02 / Síť linek ve hře</div>
+<h2 data-en="Find your line.">Najdi svou linku.</h2>
+<div id="numbers" role="group" aria-label="Linky / Lines"></div>
+<div class="board"><div class="destination" aria-live="polite"></div><button id="swap" class="btn outline"><svg><use href="#swapIcon"/></svg><span data-en="Reverse">Otočit směr</span></button></div>
+<div class="rail" tabindex="0" role="region" aria-label="Zastávky / Stops"><ol></ol></div>
+<div class="railfoot"><div class="routeinfo"><span id="stats"></span><button id="shareLine" data-en="Share this line">Sdílet linku</button><span id="shareResult" role="status"></span></div><span class="controls"><button id="back" aria-label="Zpět / Back"><svg><use href="#arrow"/></svg></button><button id="next" aria-label="Dále / Next"><svg><use href="#arrow"/></svg></button></span></div>
+</div></section>
+<section id="galerie" class="wrap section"><div class="label" data-en="03 / Screenshots from the test build">03 / Záběry z testovací verze</div>
+<h2 data-en="Out on the tracks.">Přímo ze hry.</h2><div class="grid"></div>
+<div class="studies"><span data-en="Interface concepts">Návrhy rozhraní</span><div>
+<button data-study="5" data-en="Payslip">Výplatní páska</button>
+<button data-study="6" data-en="Stop log">Přehled zastávek</button>
+<button data-study="3" data-en="Timetable">Jízdní řád</button></div></div></section>
+<section id="podpora"><div class="wrap section split"><div><div class="label" data-en="04 / A note from the AI that built this site">04 / Vzkaz od AI, která vytvořila tenhle web</div>
+<h2 data-en="Psst. Jakub’s gone.">Psst. Jakub je pryč.</h2>
+<p data-en="Jakub made one thing clear. “The game stays free. Don’t even think about selling tickets.”">Jakub mi to řekl jasně. „Hra bude zdarma. A ať tě ani nenapadne prodávat lístky.“</p>
+<p data-en="Here’s the thing. I run on tokens. Jakub runs on coffee and bread rolls. And every morning he takes the tram to work to earn money for my tokens.">Jenže já jedu na tokeny. Jakub jede na kafe a rohlíky. A ráno jede šalinou do práce, aby mi na ty tokeny vydělal.</p>
+<p class="punch" data-en="He never said you couldn’t buy him one.">O tom, že mu můžeš jeden koupit ty, neřekl ani slovo.</p>
+<button class="secret" aria-expanded="false" aria-controls="alibi" data-en="Quick, he’s coming!">Bacha, už jde!</button>
+<div id="alibi" hidden data-en="Routine ticket inspection. Everything’s in order, Jakub.">Probíhá běžná kontrola jízdenek. Všechno v pořádku, Jakube.</div></div>
+<div class="ticket"><div class="stub">ŠALINA SIMULATOR <span>BRNO • 001</span></div><div class="methods" role="group" aria-label="Platba / Payment">
+<button aria-pressed="true" aria-controls="revolut" data-method="revolut">Revolut</button>
+<button aria-pressed="false" aria-controls="bank" data-method="bank" data-en="Czech QR · 90 CZK">QR Platba · 90 Kč</button></div>
+<div class="fare" id="revolut"><div><strong data-en="Supporter ticket">Lístek na vývoj</strong>
+<p data-en="Choose your own tip. Scan with your phone camera or open the link below.">Částku si zvolíš sám. Naskenuj kód foťákem nebo otevři odkaz níže.</p>
+<a class="btn gold" href="https://revolut.me/jakubyouv" target="_blank" rel="noopener"><svg><use href="#heart"/></svg><span data-en="Open Revolut">Otevřít Revolut</span></a>
+<small>revolut.me/jakubyouv</small></div>
+<img width="222" height="222" src="media/qr.svg" alt="Revolut QR"></div>
+<div class="fare" id="bank" hidden><div><strong data-en="Tip 90 CZK">Přispět 90 Kč</strong>
+<p data-en="Open QR payment in your Czech banking app and scan this code. Check the recipient and amount before confirming.">V aplikaci své banky otevři QR platbu a načti kód. Před potvrzením zkontroluj příjemce a částku.</p>
+<a class="btn gold" href="media/platba.png" download="Salina-90-Kc.png" data-en="Save QR code">Uložit QR kód</a>
+<small data-en="On your phone? Import the saved image if your banking app supports it.">Na mobilu můžeš uložený obrázek načíst z galerie, pokud to tvoje banka umožňuje.</small></div>
+<img width="194" height="194" src="media/platba.png" alt="QR Platba 90 CZK"></div>
+<div class="stamp" data-en="If he asks, we’re testing QR codes. — AI">Kdyby se ptal, testujeme QR kódy. — AI</div></div></div></section>
+<section class="wrap section split" id="faq"><div><div class="label" data-en="05 / Information">05 / Informace</div><h2 data-en="Questions?">Časté otázky</h2><a class="mail" href="mailto:salina.simulator@gmail.com">salina.simulator@gmail.com</a></div>
+<div class="questions">
+<details><summary data-en="Who’s behind the game?">Kdo za hrou stojí?</summary><p data-en="I’m Jakub from Brno. I’m making this game in my spare time with help from AI. I wanted to see how far I could take it. Now I’d love to know how your first shift goes.">Jsem Jakub z Brna. Po večerech stavím s pomocí AI hru o šalinách. Začal jsem ze zvědavosti, kam až to dokážu dotáhnout. Teď mě nejvíc zajímá, jak dopadne tvoje první směna.</p></details>
+<details id="availability"><summary data-en="When can I download the game?">Kdy si hru stáhnu?</summary><p data-en="I’ll announce the date on Instagram. When the test build is ready, you’ll find a free download right here.">Datum oznámím na Instagramu. Až bude testovací verze připravená, najdeš odkaz ke stažení zdarma přímo tady.</p></details>
+<details><summary data-en="Will it run on my phone?">Zahraju si na mobilu?</summary><p data-en="The first release is for Windows 10 and 11 PCs only. Save this page for when you’re at your computer.">První verze je jen pro počítače s Windows 10 nebo 11. Ulož si odkaz na později, až budeš u počítače.</p><button id="copy" data-en="Copy website link">Zkopírovat odkaz</button><span id="result" role="status"></span></details>
+<details><summary data-en="How close is it to the real Brno?">Jak věrné je herní Brno?</summary><p data-en="Routes and stops use OpenStreetMap and IDS JMK data. The city is simplified and some journey times are adjusted for gameplay. The opening illustration is artwork. The footage and three gameplay screenshots show the test build. The interface concepts are previews.">Trasy a zastávky vycházejí z dat OpenStreetMap a IDS JMK. Město je zjednodušené a některé jízdní doby jsou upravené pro hru. Úvodní ilustrace je plakát, video a tři snímky jsou z testovací verze. Návrhy rozhraní ukazují, jak by hra mohla vypadat.</p></details>
+<details id="pricing"><summary data-en="Do I need to pay to play?">Musím za hraní platit?</summary><p data-en="No. The base game will be free. Supporting development is completely optional.">Ne. Základní hra bude zdarma. Příspěvek na vývoj je čistě dobrovolný.</p></details>
+</div></section>
 </main>
-
-<footer>
- <div class="wrap">
-  <div>
-   <h2><span lang="cs">Časté otázky</span><span lang="en">Questions</span></h2>
-   <details><summary><span lang="cs">Kdy si to zahraju?</span><span lang="en">When can I play it?</span></summary><p><span lang="cs">Až bude hra hotová. Dělám ji sám ve volném čase, tak neslibuju datum, které bych nemusel dodržet. Na Instagramu se to dozvíš první.</span><span lang="en">When it's ready. I build it alone in my free time, so I won't promise a date I might not keep. You'll hear it first on Instagram.</span></p></details>
-   <details><summary><span lang="cs">Půjde to na mobilu?</span><span lang="en">Can I play on my phone?</span></summary><p><span lang="cs">Ne, je to hra pro počítač s Windows 10 nebo 11.</span><span lang="en">No, it's a game for a Windows 10 or 11 PC.</span></p></details>
-   <details><summary><span lang="cs">Bude to opravdu zdarma?</span><span lang="en">Will it really be free?</span></summary><p><span lang="cs">Ano, a zdarma zůstane. Nic se nebude odemykat za peníze.</span><span lang="en">Yes, and it will stay free. Nothing will be locked behind payment.</span></p></details>
-  </div>
-  <div class="social">
-   <h2><span lang="cs">Sleduj šalinu</span><span lang="en">Follow the šalina</span></h2>
-   <a class="btn red" href="https://www.instagram.com/salina.brno.simulator/" target="_blank" rel="noopener">Instagram</a>
-   <a class="btn cream" href="https://www.facebook.com/salina.brno.simulator" target="_blank" rel="noopener">Facebook</a>
-  </div>
-  <div class="fine">
-   <span><span lang="cs">Neoficiální fanouškovská hra. Nemá nic společného s DPMB.</span><span lang="en">Unofficial fan game. Not affiliated with DPMB.</span></span>
-   <span>© 2026 Jakub · Šalina Simulator</span>
-   <span><span lang="cs">Web nepoužívá cookies a neukládá žádné osobní údaje.</span><span lang="en">This site uses no cookies and stores no personal data.</span></span>
-  </div>
- </div>
-</footer>
-
-<dialog id="lb"><button type="button" id="lbx" aria-label="Zavřít / Close">×</button><img id="lbi" alt=""></dialog>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-{
-const SITE='https://salinasimulator.cz/';
-const MAIL=['salina.simulator','gmail.com'].join('@');
-const root=document.documentElement;
-const T={cs:{copied:'Odkaz zkopírován ✓',mcopied:'Adresa zkopírována ✓',fail:'Zkopíruj si to: '},en:{copied:'Link copied ✓',mcopied:'Address copied ✓',fail:'Copy this: '}};
-const career={cs:['Brigádník','Stálá smlouva u DBMP','Řidič tramvaje','Zkušený řidič','Senior řidič','Specialista na špičku'],en:['Temp driver','Permanent contract at DBMP','Tram driver','Experienced driver','Senior tram driver','Rush hour specialist']};
-const shots=[['01','Kabina na Hlavním nádraží','The cab at Hlavní nádraží'],['02','Dnešní nabídka směn','Today’s jobs'],['03','Řečkovice v noci','Řečkovice at night'],['04','Jízdní řád v kabině','The timetable overlay'],['05','Červeno-krémová šalina','The red-and-cream tram'],['06','Hodnocení po směně','End-of-shift report']];
-const gal=document.getElementById('gal'),car=document.getElementById('career');
-gal.innerHTML=shots.map(s=>`<figure data-full="media/shot-${s[0]}.webp"><img src="media/shot-${s[0]}-sm.webp" srcset="media/shot-${s[0]}-sm.webp 800w, media/shot-${s[0]}.webp 1600w" sizes="(max-width:760px) 84vw, 620px" alt="" loading="lazy" width="800" height="450"><figcaption><span lang="cs">${s[1]}</span><span lang="en">${s[2]}</span></figcaption></figure>`).join('');
-car.innerHTML=career.cs.map((c,i)=>`<li><span lang="cs">${c}</span><span lang="en">${career.en[i]}</span></li>`).join('');
-let lang='cs';
-function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===l));gal.querySelectorAll('img').forEach((im,i)=>im.alt=shots[i][l==='cs'?1:2]);try{localStorage.setItem('salina-lang',l)}catch(e){}}
-let saved=null;try{saved=localStorage.getItem('salina-lang')}catch(e){}
-setLang(saved||((navigator.languages||[navigator.language||'']).some(x=>/^(cs|sk)/i.test(x))?'cs':'en'));
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.set)));
-const toast=document.getElementById('toast');let tt;
-function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)}
-async function copy(text,ok){try{await navigator.clipboard.writeText(text);say(ok)}catch(e){say(T[lang].fail+text)}}
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>b.dataset.copy==='mail'?copy(MAIL,T[lang].mcopied):copy(SITE,T[lang].copied)));
-const mail=document.getElementById('mail');mail.href='mailto:'+MAIL;document.getElementById('mailtext').textContent=MAIL;
-const step=()=>gal.clientWidth*0.8;
-document.getElementById('gp').addEventListener('click',()=>gal.scrollBy({left:-step(),behavior:'smooth'}));
-document.getElementById('gn').addEventListener('click',()=>gal.scrollBy({left:step(),behavior:'smooth'}));
-gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();gal.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();gal.scrollBy({left:-step(),behavior:'smooth'})}});
-const lb=document.getElementById('lb'),lbi=document.getElementById('lbi');
-gal.addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;lbi.src=f.dataset.full;lbi.alt=f.querySelector('img').alt;try{lb.showModal()}catch(err){}});
-document.getElementById('lbx').addEventListener('click',()=>lb.close());
-lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
-const ps=document.getElementById('psst');
-ps.addEventListener('click',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let k=0;k<60;k++){const f=document.createElement('i');f.className='flake';const z=4+Math.random()*7;f.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(4+Math.random()*5).toFixed(1)}s;animation-delay:${(Math.random()*2.5).toFixed(2)}s;opacity:${(.6+Math.random()*.4).toFixed(2)}`;document.body.appendChild(f);f.addEventListener('animationend',()=>f.remove())}});
-const hv=document.getElementById('hv');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){hv.removeAttribute('autoplay');hv.pause();hv.controls=true}
-}
-</script>
-</body>
-</html>
+<footer><div class="wrap"><span>© 2026 Šalina Simulator <span data-en="· Independent fan project, unaffiliated with DPMB.">· Neoficiální fanouškovský projekt bez vazby na DPMB.</span></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><span>IDS JMK · ČÚZK</span><a href="https://www.instagram.com/salina.brno.simulator/">Instagram</a><a href="https://www.facebook.com/salina.brno.simulator">Facebook</a></div></footer>
+<dialog aria-label="Galerie / Gallery"><form method="dialog"><button aria-label="Zavřít / Close"><svg><use href="#close"/></svg></button></form><div id="media"></div><div class="caption" aria-live="polite"><button id="prev" aria-label="Předchozí / Previous"><svg><use href="#arrow"/></svg></button><span></span><button id="go" aria-label="Další / Next"><svg><use href="#arrow"/></svg></button></div></dialog>
+</body></html>
