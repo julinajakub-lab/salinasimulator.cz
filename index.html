@@ -310,7 +310,7 @@ const SITE='https://salinasimulator.cz/';
 const MAIL=['salina.simulator','gmail.com'].join('@');
 const root=document.documentElement;
 const T={cs:{copied:'Odkaz zkopírován ✓',mcopied:'Adresa zkopírována ✓',fail:'Zkopíruj si to: '},en:{copied:'Link copied ✓',mcopied:'Address copied ✓',fail:'Copy this: '}};
-const career={cs:['Brigádník','Stálá smlouva u MDB','Řidič tramvaje','Zkušený řidič','Senior řidič','Specialista na špičku'],en:['Temp driver','Permanent contract at MDB','Tram driver','Experienced driver','Senior tram driver','Rush hour specialist']};
+const career={cs:['Brigádník','Stálá smlouva u DBMP','Řidič tramvaje','Zkušený řidič','Senior řidič','Specialista na špičku'],en:['Temp driver','Permanent contract at DBMP','Tram driver','Experienced driver','Senior tram driver','Rush hour specialist']};
 const shots=[['01','Kabina na Hlavním nádraží','The cab at Hlavní nádraží'],['02','Dnešní nabídka směn','Today’s jobs'],['03','Řečkovice v noci','Řečkovice at night'],['04','Jízdní řád v kabině','The timetable overlay'],['05','Červeno-krémová šalina','The red-and-cream tram'],['06','Hodnocení po směně','End-of-shift report']];
 const gal=document.getElementById('gal'),car=document.getElementById('career');
 gal.innerHTML=shots.map(s=>`<figure data-full="media/shot-${s[0]}.webp"><img src="media/shot-${s[0]}-sm.webp" srcset="media/shot-${s[0]}-sm.webp 800w, media/shot-${s[0]}.webp 1600w" sizes="(max-width:760px) 84vw, 620px" alt="" loading="lazy" width="800" height="450"><figcaption><span lang="cs">${s[1]}</span><span lang="en">${s[2]}</span></figcaption></figure>`).join('');
