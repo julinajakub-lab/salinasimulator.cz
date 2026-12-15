@@ -71,6 +71,7 @@
   ['a[href*="facebook.com"]','Click: Facebook'],
   ['a[href*="revolut.me"]','Click: Open Revolut'],
   ['a[download]','Click: Save bank QR'],
+  ['[data-method="revolut"]','Click: Revolut tab'],
   ['[data-method="bank"]','Click: Bank tab'],
   ['a[href^="mailto:"]','Click: Email'],
   ['#watch','Click: Watch gameplay'],
