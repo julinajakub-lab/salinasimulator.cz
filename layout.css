@@ -255,3 +255,6 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
  #bank img{margin:18px auto 0;width:min(100%,226px)}
  .methods button{font-size:13px}
 }
+.gift-link{display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 8px;background:var(--gold);color:var(--ink);font:800 clamp(13px,1.35vw,16px)/1.4 Manrope,sans-serif}
+.gift-link:hover span{text-decoration:underline;text-underline-offset:3px}
+.gift-link svg{width:18px;height:18px}
