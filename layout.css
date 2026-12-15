@@ -262,3 +262,14 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
 
 #revolut .phone-only{display:none}
 @media(max-width:700px){#revolut .phone-only{display:block}}
+
+/* Payment options: two closed blocks, A and B, opened by a tap */
+.methods{gap:12px;border:0;border-radius:0;overflow:visible;margin:6% 6% 0}
+.methods:has(+ .fare[hidden] + .fare[hidden]){margin-bottom:6%}
+.methods button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:118px;border:2px solid var(--ink);border-radius:7px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.methods button small{font:700 12px/1.2 "Courier New",monospace;letter-spacing:1.5px;text-transform:uppercase}
+.methods button b{font:400 58px/1 Anton,Impact,sans-serif}
+.methods button:hover{transform:translateY(-2px)}
+.methods button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+.fare .via{display:block;font:700 12px/1.4 "Courier New",monospace;letter-spacing:1.5px;text-transform:uppercase;color:#b93222;margin-bottom:6px}
+@media(max-width:700px){.methods button{min-height:96px}.methods button b{font-size:48px}}

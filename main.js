@@ -149,6 +149,14 @@ methods.forEach(button => button.onclick = () => {
   document.getElementById(option.dataset.method).hidden = !active;
  }
 });
+// "He's coming!": close the open option, so only A and B are left on the ticket
+$('.secret').addEventListener('click', () => {
+ if ($('#alibi').hidden) return;
+ for (const option of methods) {
+  option.setAttribute('aria-pressed','false');
+  document.getElementById(option.dataset.method).hidden = true;
+ }
+});
 
 // Phones: "Download QR" opens the phone's share menu, so the QR can be saved to Photos
 // and then loaded in the banking app. Elsewhere (or if sharing fails) it is a normal download.

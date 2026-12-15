@@ -82,15 +82,15 @@
 <button class="secret" aria-expanded="false" aria-controls="alibi" data-en="Quick, he’s coming!">Bacha, už jde!</button>
 <div id="alibi" hidden data-en="Routine ticket inspection. Everything’s in order, Jakub.">Probíhá běžná kontrola jízdenek. Všechno v pořádku, Jakube.</div></div>
 <div class="ticket"><div class="stub">ŠALINA SIMULATOR <span>BRNO • 001</span></div><div class="methods" role="group" aria-label="Platba / Payment">
-<button aria-pressed="true" aria-controls="revolut" data-method="revolut">Revolut</button>
-<button aria-pressed="false" aria-controls="bank" data-method="bank">Raiffeisen Bank</button></div>
-<div class="fare" id="revolut"><div><strong data-en="Supporter ticket">Lístek na vývoj</strong>
+<button aria-pressed="false" aria-controls="revolut" data-method="revolut"><small data-en="Option">Možnost</small><b>A</b></button>
+<button aria-pressed="false" aria-controls="bank" data-method="bank"><small data-en="Option">Možnost</small><b>B</b></button></div>
+<div class="fare" id="revolut" hidden><div><span class="via">Revolut</span><strong data-en="Supporter ticket">Lístek na vývoj</strong>
 <p class="desk-only" data-en="Choose your own tip. Scan with your phone camera or open the link below.">Částku si zvolíš sám. Naskenuj kód foťákem nebo otevři odkaz níže.</p>
 <p class="phone-only" data-en="Choose your own tip. On your phone, just tap the button below.">Částku si zvolíš sám. Na mobilu stačí ťuknout na tlačítko.</p>
 <a class="btn gold" href="https://revolut.me/jakubyouv" target="_blank" rel="noopener"><svg><use href="#heart"/></svg><span data-en="Open Revolut">Otevřít Revolut</span></a>
 <small>revolut.me/jakubyouv</small></div>
 <img width="222" height="222" src="media/qr.svg" alt="Revolut QR"></div>
-<div class="fare" id="bank" hidden><div><strong data-en="Chip in for a ticket">Přispět na lístek</strong>
+<div class="fare" id="bank" hidden><div><span class="via">Raiffeisen Bank</span><strong data-en="Chip in for a ticket">Přispět na lístek</strong>
 <p data-en="Open QR payment in your Czech banking app, scan this code and type any amount you like.">V aplikaci své banky otevři QR platbu, načti kód a zadej částku, jakou chceš.</p>
 <a class="btn gold" id="saveQr" href="media/platba.png?v=2" download="Salina-QR.png" data-en="Download QR">Stáhnout QR</a>
 <small data-en="On your phone? Import the saved image if your banking app supports it.">Na mobilu můžeš uložený obrázek načíst z galerie, pokud to tvoje banka umožňuje.</small></div>
