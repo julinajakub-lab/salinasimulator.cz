@@ -158,7 +158,7 @@ const touch = matchMedia('(pointer:coarse)').matches;
 const prepareQr = () => {
  if (qrFile || !touch || !navigator.canShare) return;
  fetch(saveQr.href).then(r => r.blob()).then(b => {
-  const f = new File([b], 'Salina-90-Kc.png', {type: 'image/png'});
+  const f = new File([b], 'Salina-QR.png', {type: 'image/png'});
   if (navigator.canShare({files: [f]})) qrFile = f;
  }).catch(() => {});
 };
