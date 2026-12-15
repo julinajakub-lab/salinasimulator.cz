@@ -149,3 +149,24 @@ methods.forEach(button => button.onclick = () => {
   document.getElementById(option.dataset.method).hidden = !active;
  }
 });
+
+// Phones: "Download QR" opens the phone's share menu, so the QR can be saved to Photos
+// and then loaded in the banking app. Elsewhere (or if sharing fails) it is a normal download.
+const saveQr = document.getElementById('saveQr');
+let qrFile = null;
+const touch = matchMedia('(pointer:coarse)').matches;
+const prepareQr = () => {
+ if (qrFile || !touch || !navigator.canShare) return;
+ fetch(saveQr.href).then(r => r.blob()).then(b => {
+  const f = new File([b], 'Salina-90-Kc.png', {type: 'image/png'});
+  if (navigator.canShare({files: [f]})) qrFile = f;
+ }).catch(() => {});
+};
+document.querySelector('[data-method="bank"]').addEventListener('click', prepareQr);
+saveQr.addEventListener('click', e => {
+ if (!qrFile) return;
+ e.preventDefault();
+ navigator.share({files: [qrFile]})
+  .then(() => { try { window.umami && umami.track('Saved bank QR via phone menu') } catch {} })
+  .catch(err => { if (err.name !== 'AbortError') location.href = saveQr.href });
+});
