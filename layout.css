@@ -160,7 +160,7 @@ h1{font-size:15.5vw;line-height:1.08;margin:20px 0 14px}
 summary{font-size:16px}.caption{font-size:13px}
 }
 @media(max-width:400px){.brand{font-size:21px}.brand small{font-size:8px;letter-spacing:1.3px}.tools{gap:10px}.buttons .btn{padding:0 8px;font-size:13px}.support{padding:6px 8px}.lang{gap:4px}}
-@media(max-width:360px){.support span{display:none}.buttons{flex-wrap:wrap}.buttons .btn{font-size:12px}.brand svg{width:26px}}
+@media(max-width:360px){.support svg{display:none}.support{font-size:12px;padding:7px}.buttons{flex-wrap:wrap}.buttons .btn{font-size:12px}.brand svg{width:26px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 html[lang=cs] h1 em{margin-top:.13em}
 html[lang=cs] h1{margin-top:37px}
@@ -175,13 +175,6 @@ html[lang=cs] h1{margin-top:26px}
 @media(min-width:701px) and (max-width:950px){.scene{background-image:linear-gradient(90deg,#031322cd,transparent 65%),linear-gradient(0deg,#05142380,transparent 16%),url(media/brno.jpg)}}
 @media(max-width:380px){html[lang=en] .buttons .btn{font-size:12px;padding-inline:6px;gap:4px}}
 #podpora .punch{color:var(--white);font-weight:800}
-.secret{color:var(--gold);font:700 14px/1.5 monospace;padding:10px 0;border-bottom:1px dashed currentColor}
-.secret:hover{color:var(--white)}
-#podpora .split>div:first-child{position:relative}
-#alibi{position:absolute;inset:0 0 52px;background:#102636;display:flex;align-items:center;color:var(--white);font:400 clamp(27px,3vw,54px)/1.22 Anton;text-transform:uppercase}
-#alibi[hidden]{display:none}
-#podpora.cover .stamp{visibility:hidden}
-#podpora.cover .ticket{transform:none}
 
 /* Career walkthrough */
 .steps button{display:grid;grid-template-columns:26px 1fr auto;gap:8px 14px;align-items:center;font-size:clamp(17px,1.42vw,24px)}
@@ -221,7 +214,6 @@ html[lang=cs] h1{margin-top:26px}
 .studies,.studies>div{gap:10px 18px}
 .studies button{font-size:14px}
 .lead p{text-wrap:pretty}
-#alibi{font-size:clamp(26px,7vw,34px)}
 html[lang=en] .buttons .btn{font-size:13px;padding:0 10px}
 header .lang{gap:3px}
 }
@@ -262,3 +254,29 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
 
 #revolut .phone-only{display:none}
 @media(max-width:700px){#revolut .phone-only{display:block}}
+
+.news{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:14px;font-weight:800;padding:12px 0}
+.news:hover{text-decoration:underline;text-underline-offset:4px}
+.news svg{width:17px}
+.diary{display:grid;grid-template-columns:1.55fr 1fr;gap:5%;align-items:center}
+.diary figure,.diary h4{margin:0;min-width:0}
+.diary h3{margin:0 0 16px;font:400 clamp(27px,2.4vw,40px)/1.2 Anton;text-transform:uppercase;text-wrap:balance}
+.diary p{color:#304354;font-size:clamp(16px,1.15vw,19px)}
+.diary p:last-child{margin:0}
+.diary figcaption{font-size:13px;font-weight:600;margin-top:12px;color:#465564}
+.compare{position:relative;overflow:hidden;border-radius:10px;background:var(--ink);--divider:46%}
+.compare img{width:100%;height:auto;display:block}
+.compare img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--divider)) 0 0)}
+.compare span{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--white);font:700 13px monospace;text-transform:uppercase;border-radius:4px;padding:5px 10px}
+.compare span+span{left:auto;right:12px}
+.compare i{font-size:0;position:absolute;left:var(--divider);top:0;bottom:0;background:var(--gold);width:3px;transform:translateX(-50%)}
+.compare i:after{content:'↔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--gold);width:42px;border-radius:50%;text-align:center;font:700 24px/42px Arial}
+.compare input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare:focus-within{outline:3px solid #00749b;outline-offset:4px}
+.checks{margin-top:42px;border-top:1px solid #07172533;padding-top:38px;grid-template-columns:1fr 1.15fr}
+.bars{margin-top:14px}
+.bars div{display:grid;grid-template-columns:65px 1fr 26px;gap:10px;align-items:center;font:700 14px/1.85 monospace}
+.bars i{height:11px;background:#a53723;border-radius:0 3px 3px 0}
+.bars b{text-align:right}
+@media(min-width:851px) and (max-width:1020px){nav,.tools{gap:15px;font-size:14px}.support{padding:10px 12px}.diary{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.diary{grid-template-columns:1fr;gap:24px}.diary p{max-width:100%}.news{font-size:13px;padding-bottom:0}.checks{margin-top:30px;padding-top:28px}}

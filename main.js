@@ -5,7 +5,10 @@ const photos=[
  ['Řečkovice v noci','Řečkovice at night'],
  ['Jízdní řád v kabině','The timetable in the cab'],
  ['Tatra T3 u hlavního nádraží','Tatra T3 at the main station'],
- ['Výplatní páska','Payslip'],['Přehled zastávek','Stop log']
+ ['Výplatní páska','Payslip'],['Přehled zastávek','Stop log'],
+ ['Zlatá hodina z kabiny T3','Golden hour from the T3 cab'],
+ ['Přes koleje na České','Crossing the tracks at Česká'],
+ ['Nástup na Hlavním nádraží','Boarding at Hlavní nádraží']
 ];
 const steps=[
  [1,'Vyber si směnu','Pick a shift','Na nástěnce čeká první brigáda. Zkus čtyřku z náměstí Svobody na náměstí Míru. Sedm zastávek na rozjezd.','Your first temp job is on the board. Try line 4 from Náměstí Svobody to Náměstí Míru. Seven stops to get the hang of it.'],
@@ -16,7 +19,7 @@ const steps=[
 let en=false,step=0,line='4',direction='a',slide=0,origin;
 const dlg=$('dialog'),rail=$('.rail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const concepts={3:'Timetable',5:'payslip',6:'log'};
-const photoPath=(i,small=false)=>concepts[i]?'media/'+concepts[i]+'.png':'media/shot-0'+(i+1)+(small?'-sm':'')+'.webp';
+const photoPath=(i,small=false)=>concepts[i]?'media/'+concepts[i]+'.png':'media/shot-'+String(i+1).padStart(2,'0')+(small?'-sm':'')+'.webp';
 const icon='<svg aria-hidden="true"><use href="#expand"/></svg>';
 function renderStory(){
  const [id,cs,eng,story,storyEn]=steps[step];
@@ -52,7 +55,7 @@ $('#swap').onclick=()=>{direction=direction==='a'?'b':'a';renderRoute()};
 rail.onscroll=updateArrows;window.addEventListener('resize',updateArrows);
 for(const [id,d] of [['#back',-1],['#next',1]])$(id).onclick=()=>rail.scrollBy({left:d*rail.clientWidth*.8,behavior:reduced.matches?'instant':'smooth'});
 function renderGallery(){
- $('.grid').replaceChildren(...[0,4,2].map(i=>{
+ $('.grid').replaceChildren(...gallery.slice(0,-1).map(i=>{
  const b=document.createElement('button');b.className='photo';
  b.innerHTML='<img loading="lazy" src="'+photoPath(i,true)+'" alt="">'+icon+'<span>'+photos[i][+en]+'</span>';
  b.onclick=()=>openMedia(i);return b
@@ -66,7 +69,7 @@ function openMedia(i){
  $('.caption span').textContent=video?(en?'Line 4 · In-game footage · 13 s':'Linka 4 · Záběry ze hry · 13 s'):(concepts[i]?(en?'Interface concept · ':'Návrh rozhraní · '):'')+photos[i][+en];
  $$('.caption button').forEach(b=>{b.style.visibility=video?'hidden':'visible'})
 }
-const gallery=[0,4,2,1],designs=[5,6,3];
+const gallery=[7,8,9,0,4,2,1],designs=[5,6,3];
 function move(d){const order=concepts[slide]?designs:gallery;if(slide>=0)openMedia(order[(order.indexOf(slide)+d+order.length)%order.length])}
 $('#prev').onclick=()=>move(-1);$('#go').onclick=()=>move(1);$('#watch').onclick=()=>openMedia(-1);
 dlg.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)};
@@ -130,16 +133,12 @@ $('#copy').onclick=async()=>{
  try{await navigator.clipboard.writeText(url);$('#result').textContent=en?'Copied!':'Zkopírováno!'}catch{$('#result').textContent=url}
 };
 
-function coverStory(show){
- const trigger=$('.secret');
- $('#podpora').classList.toggle('cover',show);
- trigger.setAttribute('aria-expanded',String(show));
- $('#alibi').hidden=!show;
- for(const el of $$('#podpora .label,#podpora h2,#podpora .split>div:first-child>p'))el.style.visibility=show?'hidden':'';
- trigger.textContent=show?(en?'All clear. Come back!':'Už je pryč. Vrať se!'):trigger.dataset[en?'en':'cs'];
+const comparison = $('.compare input');
+function revealPassengers(){
+ comparison.parentElement.style.setProperty('--divider', comparison.value+'%');
 }
-$('.secret').onclick=()=>coverStory($('#alibi').hidden);
-$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>coverStory(false)));
+comparison.addEventListener('input',revealPassengers);
+revealPassengers();
 
 const methods = $$('.methods button');
 methods.forEach(button => button.onclick = () => {

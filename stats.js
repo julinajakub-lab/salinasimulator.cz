@@ -23,7 +23,7 @@
  }
 
  // Sections reached (once each per page load); remembers which section is on screen for the time per section
- const sections={hra:'Game',linky:'Routes',galerie:'Gallery',podpora:'Support',faq:'FAQ'};
+ const sections={hra:'Game',linky:'Routes',galerie:'Gallery',vyvoj:'Dev diary',podpora:'Support',faq:'FAQ'};
  const onScreen=new Set(),spent={};
  if('IntersectionObserver' in window){
   const seen=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -75,7 +75,7 @@
   ['a[href^="mailto:"]','Click: Email'],
   ['#watch','Click: Watch gameplay'],
   ['#copy','Click: Copy website link'],
-  ['.secret','Click: He is coming'],
+  ['a[href="#vyvoj"]','Click: Dev diary'],
   ['.support','Click: Support (menu)'],
   ['#swap','Line: reversed direction']
  ];
