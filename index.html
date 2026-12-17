@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/favicon.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="media/brno.jpg" as="image">
-<link rel="stylesheet" href="layout.css?v=1217">
-<script src="routes.js" defer></script><script src="main.js?v=1217" defer></script>
+<link rel="stylesheet" href="layout.css?v=1217c">
+<script src="routes.js" defer></script><script src="main.js?v=1217c" defer></script>
 <script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-performance="true" data-errors="true"></script><script src="stats.js?v=1217" defer></script>
 </head>
 <body data-download="">
@@ -51,7 +51,7 @@
 <div class="buttons"><button class="btn gold" id="watch" aria-haspopup="dialog"><svg><use href="#play"/></svg><span data-en="Watch gameplay">Ukázka ze hry</span></button>
 <a class="btn outline" href="https://www.instagram.com/salina.brno.simulator/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span data-en="Follow development">Sleduj vývoj</span></a></div>
 <div class="release" data-en="Coming soon · Free for Windows">Již brzy · Zdarma pro Windows</div>
-<a class="news" href="#vyvoj"><span data-en="New · Before and after at the main station">Nově · Hlavák před úpravou a po ní</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="news" href="#vyvoj"><span data-en="New · Five before-and-after views">Nově · Pět pohledů před úpravou a po ní</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 </section>
 <div class="trackbar"><div class="wrap"><a href="#hra"><strong>01</strong><span data-en="First shift">První směna</span></a><a href="#linky"><strong>02</strong><span data-en="Routes">Síť linek</span></a><a href="#galerie"><strong>03</strong><span data-en="Gallery">Galerie</span></a><a href="#podpora"><strong>04</strong><span data-en="Support">Podpora</span></a></div></div>
@@ -78,41 +78,48 @@
 <section id="vyvoj" class="paper">
 <div class="wrap section">
 <div class="label" data-en="Dev diary / 17 December 2026">Z vývoje / 17. prosince 2026</div>
-<h2 data-en="Morning at the main station.">Dopoledne na hlaváku.</h2>
+<div class="diary-head">
+<h2 data-en="Brno before and after.">Brno dřív a teď.</h2>
+<p id="compare-tip" data-en="Drag the divider or use the arrow keys.">Posuň dělicí čáru prstem, myší nebo šipkami.</p>
+</div>
 <div class="diary">
-<figure>
 <div class="compare">
 <img src="media/hlavni-after.jpg" loading="lazy" width="800" height="450" alt="">
 <img src="media/hlavni-before.jpg" loading="lazy" width="800" height="450" alt="">
 <span data-en="Before">Dřív</span><span data-en="Now">Teď</span>
 <i aria-hidden="true"></i>
-<input type="range" min="0" max="100" value="46" aria-labelledby="compare-tip">
+<input type="range" min="0" max="100" value="46" aria-labelledby="scene-hlavni compare-tip">
 </div>
-<figcaption id="compare-tip" data-en="Drag to compare the passengers at Hlavní nádraží at 10 am.">Posuň dělicí čáru a porovnej cestující na Hlavním nádraží v 10 ráno.</figcaption>
-</figure>
-<div class="entry">
+<div class="scenes">
+<button id="scene-hlavni" data-scene="hlavni" aria-pressed="true"><img src="media/hlavni-thumb.webp" loading="lazy" alt=""><span><b aria-hidden="true">01</b><span data-en="Passengers">Cestující</span></span></button>
+<button id="scene-podlesi" data-scene="podlesi" aria-pressed="false"><img src="media/podlesi-thumb.webp" loading="lazy" alt=""><span><b aria-hidden="true">02</b><span>Podlesí</span></span></button>
+<button id="scene-vystaviste" data-scene="vystaviste" aria-pressed="false"><img src="media/vystaviste-thumb.webp" loading="lazy" alt=""><span><b aria-hidden="true">03</b><span>Výstaviště G2</span></span></button>
+<button id="scene-tylova" data-scene="tylova" aria-pressed="false"><img src="media/tylova-thumb.webp" loading="lazy" alt=""><span><b aria-hidden="true">04</b><span>Tylova</span></span></button>
+<button id="scene-koleje" data-scene="koleje" aria-pressed="false"><img src="media/koleje-thumb.webp" loading="lazy" alt=""><span><b aria-hidden="true">05</b><span data-en="Rails">Koleje</span></span></button>
+</div>
+<div class="entry" aria-live="polite">
+<p id="compare-error" hidden data-en="Couldn’t load this view. Try again.">Záběr se nepodařilo načíst. Zkus to znovu.</p>
+<div data-view="hlavni">
 <h3 data-en="Who’s getting on?">Kdo dneska nastupuje?</h3>
-<p data-en="Look at the people by the bench. You can now pick out the quilting on a jacket, the folds of a coat and gloves. I also adjusted how people plant their feet as they walk and how their stride changes when they run for the tram.">Všimni si lidí u lavičky. Teď rozeznáš prošívání bundy, záhyby kabátu i rukavice. Ladil jsem taky, jak při chůzi došlapují a jak se jim změní krok, když dobíhají šalinu.</p>
-<p data-en="I replay the same scene at the same time of day. That way I can check the changes from the platform, with a whole crowd boarding at once.">Stejnou scénu pouštím znovu ve stejnou denní dobu. Z nástupiště tak vidím, jak úpravy vypadají, když se do šaliny nahrne celý dav.</p>
+<p data-en="It’s 10 am at Hlavní nádraží. Look at the crowd by the bench. Can you spot the stitching on the jackets, the folds of the coats and the gloves?">Je deset ráno na hlaváku. Podívej se na lidi u lavičky. Rozeznáš prošívání bund, záhyby kabátů a rukavice?</p>
+</div>
+<div data-view="podlesi" hidden>
+<h3 data-en="Pulling into Podlesí">Příjezd na Podlesí</h3>
+<p data-en="Watch the right side of the track. A strip of gravel has given way to a raised platform with a shelter and railings.">Sleduj pravou stranu trati. Na místě štěrkového pásu je teď zvýšené nástupiště s přístřeškem a zábradlím.</p>
+</div>
+<div data-view="vystaviste" hidden>
+<h3 data-en="By gate G2">U brány G2</h3>
+<p data-en="Slide all the way to the left to see the new shelter at Výstaviště. Through the glass behind the bench you can still see the trees lining the pavement.">Posuň čáru úplně doleva a prohlédni si nový přístřešek na Výstavišti. Přes sklo za lavičkou pořád vidíš stromy podél chodníku.</p>
+</div>
+<div data-view="tylova" hidden>
+<h3 data-en="Shelters at Tylova">Přístřešky na Tylově</h3>
+<p data-en="Look across the tracks first, then slide to the left. Both platforms now have glass shelters with red roofs, and a railing runs along the right platform.">Nejdřív se podívej na protější nástupiště a pak posuň čáru doleva. Na obou stranách teď stojí prosklené přístřešky s červenou střechou. Pravé nástupiště lemuje zábradlí.</p>
+</div>
+<div data-view="koleje" hidden>
+<h3 data-en="Morning light on the rails">Ranní lesk kolejí</h3>
+<p data-en="Back at Hlavní nádraží, this time at track level. Follow the left rail towards the crossing and watch how the reflection changes against the paving stones.">Zpátky na hlaváku, tentokrát těsně nad dlažbou. Sleduj levou kolejnici až ke křížení a všimni si, jak se na oceli změnil odlesk slunce.</p>
 </div>
 </div>
-<div class="diary checks">
-<div>
-<h3 data-en="What if one door is too busy?">Co když je u jedněch dveří plno?</h3>
-<p data-en="One of the game’s tests checks whether some passengers in a long queue can move to a free door next to it. Then it checks whether that shortens the expected time at the stop.">Jeden z testů ve hře ověřuje, jestli se část dlouhé fronty může přesunout k volným dveřím vedle. Pak kontroluje, jestli se tím zkrátí očekávaná doba stání v zastávce.</p>
-</div>
-<figure>
-<h4 data-en="Automated test scripts in the game project">Počet automatických testovacích skriptů</h4>
-<div class="bars">
-<div><time datetime="2026-12-08" data-en="8 Dec">8. 12.</time><i style="width:3.23%"></i><b>2</b></div>
-<div><time datetime="2026-12-10" data-en="10 Dec">10. 12.</time><i style="width:22.58%"></i><b>14</b></div>
-<div><time datetime="2026-12-12" data-en="12 Dec">12. 12.</time><i style="width:35.48%"></i><b>22</b></div>
-<div><time datetime="2026-12-14" data-en="14 Dec">14. 12.</time><i style="width:58.06%"></i><b>36</b></div>
-<div><time datetime="2026-12-16" data-en="16 Dec">16. 12.</time><i style="width:96.77%"></i><b>60</b></div>
-<div><time datetime="2026-12-17" data-en="17 Dec">17. 12.</time><i style="width:100.00%"></i><b>62</b></div>
-</div>
-<figcaption data-en="Selected snapshots from the game’s version history, December 2026. Each script can check several situations.">Vybrané verze hry z prosince 2026. Jeden skript může ověřovat několik situací.</figcaption>
-</figure>
 </div>
 </div></section>
 <section id="podpora"><div class="wrap section split"><div><div class="label" data-en="04 / Optional support">04 / Dobrovolná podpora</div>
@@ -141,6 +148,22 @@
 <details id="availability"><summary data-en="When can I download the game?">Kdy si hru stáhnu?</summary><p data-en="I’ll announce the date on Instagram. When the test build is ready, you’ll find a free download right here.">Datum oznámím na Instagramu. Až bude testovací verze připravená, najdeš odkaz ke stažení zdarma přímo tady.</p></details>
 <details><summary data-en="Will it run on my phone?">Zahraju si na mobilu?</summary><p data-en="The first release is for Windows 10 and 11 PCs only. Save this page for when you’re at your computer.">První verze je jen pro počítače s Windows 10 nebo 11. Ulož si odkaz na později, až budeš u počítače.</p><button id="copy" data-en="Copy website link">Zkopírovat odkaz</button><span id="result" role="status"></span></details>
 <details><summary data-en="How close is it to the real Brno?">Jak věrné je herní Brno?</summary><p data-en="Routes and stops use OpenStreetMap and IDS JMK data. The city is simplified and some journey times are adjusted for gameplay. The opening illustration is artwork. The footage and three gameplay screenshots show the test build. The interface concepts are previews.">Trasy a zastávky vycházejí z dat OpenStreetMap a IDS JMK. Město je zjednodušené a některé jízdní doby jsou upravené pro hru. Úvodní ilustrace je plakát, video a tři snímky jsou z testovací verze. Návrhy rozhraní ukazují, jak by hra mohla vypadat.</p></details>
+<details class="checks">
+<summary data-en="What if one door is too busy?">Co když je u jedněch dveří plno?</summary>
+<p data-en="One of the game’s tests checks whether some passengers in a long queue can move to a free door next to it. Then it checks whether that shortens the expected time at the stop.">Jeden z testů ve hře ověřuje, jestli se část dlouhé fronty může přesunout k volným dveřím vedle. Pak kontroluje, jestli se tím zkrátí očekávaná doba stání v zastávce.</p>
+<figure>
+<h4 data-en="Automated test scripts in the game project">Počet automatických testovacích skriptů</h4>
+<div class="bars">
+<div><time datetime="2026-12-08" data-en="8 Dec">8. 12.</time><i style="width:3.23%"></i><b>2</b></div>
+<div><time datetime="2026-12-10" data-en="10 Dec">10. 12.</time><i style="width:22.58%"></i><b>14</b></div>
+<div><time datetime="2026-12-12" data-en="12 Dec">12. 12.</time><i style="width:35.48%"></i><b>22</b></div>
+<div><time datetime="2026-12-14" data-en="14 Dec">14. 12.</time><i style="width:58.06%"></i><b>36</b></div>
+<div><time datetime="2026-12-16" data-en="16 Dec">16. 12.</time><i style="width:96.77%"></i><b>60</b></div>
+<div><time datetime="2026-12-17" data-en="17 Dec">17. 12.</time><i style="width:100.00%"></i><b>62</b></div>
+</div>
+<figcaption data-en="Selected snapshots from the game’s version history, December 2026. Each script can check several situations.">Vybrané verze hry z prosince 2026. Jeden skript může ověřovat několik situací.</figcaption>
+</figure>
+</details>
 <details id="pricing"><summary data-en="Do I need to pay to play?">Musím za hraní platit?</summary><p data-en="No. The base game will be free. Supporting development is completely optional.">Ne. Základní hra bude zdarma. Příspěvek na vývoj je čistě dobrovolný.</p></details>
 </div></section>
 </main>

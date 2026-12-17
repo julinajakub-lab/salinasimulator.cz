@@ -134,11 +134,55 @@ $('#copy').onclick=async()=>{
 };
 
 const comparison = $('.compare input');
-function revealPassengers(){
+function moveDivider(){
  comparison.parentElement.style.setProperty('--divider', comparison.value+'%');
 }
-comparison.addEventListener('input',revealPassengers);
-revealPassengers();
+comparison.addEventListener('input',moveDivider);
+moveDivider();
+
+const scenes = $$('.scenes button');
+const frame = comparison.parentElement;
+if (!reduced.matches && 'IntersectionObserver' in window) {
+ const hint = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.intersectionRatio >= .55)) return;
+  hint.disconnect();
+  frame.classList.add('hint');
+ }, {threshold:.55});
+ const stopHint = () => {
+  hint.disconnect();
+  frame.classList.remove('hint');
+ };
+ hint.observe(frame);
+ for (const event of ['pointerdown','focusin','input','animationend']) {
+  $('.diary').addEventListener(event,stopHint,{once:true});
+ }
+}
+let requestedScene = scenes[0];
+scenes.forEach(button => button.onclick = async () => {
+ requestedScene = button;
+ $('#compare-error').hidden = true;
+ if (button.getAttribute('aria-pressed') === 'true') return;
+ const key = button.dataset.scene;
+ const images = ['after','before'].map(side => {
+  const image = new Image();
+  image.alt = '';
+  image.src = 'media/'+key+'-'+side+(key==='hlavni'?'.jpg':'.webp');
+  return image;
+ });
+ try {
+  await Promise.all(images.map(image => image.decode()));
+ } catch {
+  if (requestedScene === button) $('#compare-error').hidden = false;
+  return;
+ }
+ if (requestedScene !== button) return;
+ $$('.compare img').forEach((image,i) => image.replaceWith(images[i]));
+ comparison.setAttribute('aria-labelledby',button.id+' compare-tip');
+ scenes.forEach(b => b.setAttribute('aria-pressed', b===button));
+ $$('[data-view]').forEach(view => view.hidden = view.dataset.view !== key);
+ comparison.value = 46;
+ moveDivider();
+});
 
 const methods = $$('.methods button');
 methods.forEach(button => button.onclick = () => {
