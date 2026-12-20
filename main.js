@@ -184,6 +184,17 @@ scenes.forEach(button => button.onclick = async () => {
  moveDivider();
 });
 
+function coverStory(show){
+ const trigger=$('.secret');
+ $('#podpora').classList.toggle('cover',show);
+ trigger.setAttribute('aria-expanded',String(show));
+ $('#alibi').hidden=!show;
+ for(const el of $$('#podpora .label,#podpora h2,#podpora .split>div:first-child>p'))el.style.visibility=show?'hidden':'';
+ trigger.textContent=show?(en?'All clear. Come back!':'Už je pryč. Vrať se!'):trigger.dataset[en?'en':'cs'];
+}
+$('.secret').onclick=()=>coverStory($('#alibi').hidden);
+$$('[data-lang]').forEach(b=>b.addEventListener('click',()=>coverStory(false)));
+
 const methods = $$('.methods button');
 methods.forEach(button => button.onclick = () => {
  for (const option of methods) {
