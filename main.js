@@ -17,7 +17,7 @@ const steps=[
  [6,'Projdi si zastávky','Check your stops','Na České tři sekundy po čase. Na Úvoze už jednačtyřicet. V přehledu zjistíš, kde se zdržení nasčítalo a co ti dispečink uznal.','Three seconds behind at Česká. Forty-one at Úvoz. See where the delay crept in and which seconds dispatch excused.']
 ];
 let en=false,step=0,line='4',direction='a',slide=0,origin;
-const dlg=$('dialog'),rail=$('.rail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const dlg=$('dialog:not(#letter)'),rail=$('.rail'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const concepts={3:'Timetable',5:'payslip',6:'log'};
 const photoPath=(i,small=false)=>concepts[i]?'media/'+concepts[i]+'.png':'media/shot-'+String(i+1).padStart(2,'0')+(small?'-sm':'')+'.webp';
 const icon='<svg aria-hidden="true"><use href="#expand"/></svg>';
@@ -102,10 +102,50 @@ if(/^https:\/\//.test(download)){
  set('.eyebrow span','Právě vyšlo','Available now');
  set('.release','Zdarma · Windows 10 a 11 · 64 bitů','Free · Windows 10 and 11 · 64-bit');
  set('#availability summary','Kde stáhnu hru?','Where can I get the game?');
- set('#availability p','V horní části stránky klikni na Stáhnout zdarma. Rozbal celý archiv a spusť Šalina Simulator.','Click Download free at the top, extract the full archive and launch Šalina Simulator.');
+ set('#availability p','V horní části stránky klikni na Stáhnout zdarma. Po 10 sekundách zvol Stáhnout pro Windows. Rozbal celý archiv a spusť Šalina Simulator.','Click Download free at the top. After 10 seconds, choose Download for Windows, extract the full archive and launch Šalina Simulator.');
  set('#pricing p','Ne. Základní hra je zdarma. Příspěvek na vývoj je dobrovolný.','No. The base game is free. Tips are optional.');
- const a=document.createElement('a');a.className='btn gold';a.href=download;a.innerHTML='<svg><use href="#window"/></svg><span data-en="Download free">Stáhnout zdarma</span>';
+ const a=document.createElement('button');a.className='btn gold';a.setAttribute('aria-haspopup','dialog');a.innerHTML='<svg><use href="#window"/></svg><span data-en="Download free">Stáhnout zdarma</span>';
  $('#watch').className='btn outline';$('.buttons a').remove();$('.buttons').prepend(a);
+ const letter=$('#letter'),getGame=$('#getGame'),label=$('#getGame span');
+ const track=$('.waitTrack div'),status=$('.readyStatus');
+ let timer,deadline;
+ function tick(){
+  const remaining=Math.max(0,deadline-performance.now());
+  const seconds=Math.ceil(remaining/1000);
+  track.style.transform='scaleX('+(1-remaining/10000)+')';
+  getGame.disabled=remaining>0;
+  if(remaining>0){
+   label.textContent=(en?'Download in ':'Stažení za ')+seconds+' s';
+   timer=setTimeout(tick,Math.min(100,remaining));
+  }else{
+   label.textContent=en?'Download for Windows':'Stáhnout pro Windows';
+   status.textContent=label.textContent;
+  }
+ }
+ a.onclick=()=>{
+  clearTimeout(timer);
+  status.textContent='';
+  deadline=performance.now()+10000;
+  tick();
+  letter.showModal();
+  $('.letterText').scrollTop=0;
+ };
+ letter.onclose=()=>{clearTimeout(timer);getGame.disabled=true};
+ letter.onclick=e=>{
+  if(e.target!==letter)return;
+  const r=letter.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)letter.close();
+ };
+ getGame.onclick=()=>{
+  if(!letter.open||getGame.disabled||performance.now()<deadline)return;
+  letter.close();
+  location.assign(download);
+ };
+ // Windows SmartScreen warns on first launch because the game has no paid code-signing certificate.
+ const warn=document.createElement('p');warn.className='smartscreen';
+ warn.textContent='Windows může při prvním spuštění zobrazit modré varování. Klikni na „Další informace“ a pak na „Přesto spustit“.';
+ warn.dataset.en='Windows may show a blue warning on first launch. Click “More info”, then “Run anyway”.';
+ $('.release').after(warn);
 }
 $$('[data-study]').forEach(b=>b.onclick=()=>openMedia(Number(b.dataset.study)));
 function readLine(){

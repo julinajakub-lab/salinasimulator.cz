@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/favicon.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="media/brno.jpg" as="image">
-<link rel="stylesheet" href="layout.css?v=1220b">
-<script src="routes.js" defer></script><script src="main.js?v=1220b" defer></script>
+<link rel="stylesheet" href="layout.css?v=1220d">
+<script src="routes.js" defer></script><script src="main.js?v=1220d" defer></script>
 <script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-performance="true" data-errors="true"></script><script src="stats.js?v=1217" defer></script>
 </head>
 <body data-download="https://github.com/julinajakub-lab/salinasimulator.cz/releases/download/v3.0.0/SalinaSimulator-3.0.0-win64.zip">
@@ -51,7 +51,6 @@
 <div class="buttons"><button class="btn gold" id="watch" aria-haspopup="dialog"><svg><use href="#play"/></svg><span data-en="Watch gameplay">Ukázka ze hry</span></button>
 <a class="btn outline" href="https://www.instagram.com/salina.brno.simulator/" target="_blank" rel="noopener"><svg><use href="#ig"/></svg><span data-en="Follow development">Sleduj vývoj</span></a></div>
 <div class="release" data-en="Coming soon · Free for Windows">Již brzy · Zdarma pro Windows</div>
-<a class="news" href="#vyvoj"><span data-en="New · Five before-and-after views">Nově · Pět pohledů před úpravou a po ní</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 </section>
 <div class="trackbar"><div class="wrap"><a href="#hra"><strong>01</strong><span data-en="First shift">První směna</span></a><a href="#linky"><strong>02</strong><span data-en="Routes">Síť linek</span></a><a href="#galerie"><strong>03</strong><span data-en="Gallery">Galerie</span></a><a href="#podpora"><strong>04</strong><span data-en="Support">Podpora</span></a></div></div>
@@ -172,4 +171,23 @@
 </main>
 <footer><div class="wrap"><span>© 2026 Šalina Simulator <span data-en="· Independent fan project, unaffiliated with DPMB.">· Neoficiální fanouškovský projekt bez vazby na DPMB.</span></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><span>IDS JMK · ČÚZK</span><a href="https://www.instagram.com/salina.brno.simulator/">Instagram</a><a href="https://www.facebook.com/salina.brno.simulator">Facebook</a></div></footer>
 <dialog aria-label="Galerie / Gallery"><form method="dialog"><button aria-label="Zavřít / Close"><svg><use href="#close"/></svg></button></form><div id="media"></div><div class="caption" aria-live="polite"><button id="prev" aria-label="Předchozí / Previous"><svg><use href="#arrow"/></svg></button><span></span><button id="go" aria-label="Další / Next"><svg><use href="#arrow"/></svg></button></div></dialog>
+<dialog id="letter" aria-labelledby="letterTitle">
+ <form method="dialog">
+  <h2 id="letterTitle" data-en="A note from Jakub">Pár slov od Jakuba</h2>
+  <button autofocus aria-label="Zavřít / Close"><svg><use href="#close"/></svg></button>
+ </form>
+ <div class="letterText" tabindex="0">
+  <p data-en="When I was a kid, the boys I knew were all playing Warcraft III. I couldn’t afford it. I still remember how much I wanted to join in.">Když jsem byl malej, kluci kolem mě hráli Warcraft III. Já na něj tehdy neměl. Dodnes si pamatuju, jak moc jsem si chtěl zahrát s nima.</p>
+  <p data-en="Now I get to decide what my own game costs. So this one’s free.">Teď mám vlastní hru a o tom, kolik bude stát, můžu rozhodnout já. Tak je zdarma.</p>
+  <p data-en="I’ve finally made a childhood dream come true. I had a lot of help from AI.">Touhle šalinou jsem si splnil dětskej sen. Obrovsky mi s tím pomohla AI.</p>
+  <p><strong data-en="If you’re young or not earning your own money yet, please don’t send me any money.">Jestli jsi ještě mladý nebo nevyděláváš, prosím, nic mi neposílej.</strong> <span data-en="If you’re an adult earning your own money and would like to help me keep working on the game, I’d be grateful for a contribution. I can’t cover all the costs on my own.">Pokud už jsi dospělý, vyděláváš a chceš mi pomoct s dalším vývojem, budu rád za příspěvek. Sám to celé z vlastní kapsy neutáhnu.</span></p>
+  <p data-en="Most of all, I’d love to hear where your first ride took you.">Největší radost mi ale udělá, když mi napíšeš, kam vedla tvoje první jízda.</p>
+  <p class="signoff"><span data-en="Have a great ride!">Šťastnou cestu!</span><br>Jakub</p>
+ </div>
+ <div class="letterFoot">
+  <div class="waitTrack" aria-hidden="true"><div></div></div>
+  <button class="btn gold" id="getGame" disabled><svg><use href="#window"/></svg><span></span></button>
+  <span class="readyStatus" role="status"></span>
+ </div>
+</dialog>
 </body></html>

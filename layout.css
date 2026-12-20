@@ -44,6 +44,7 @@ p{color:var(--muted);max-width:49ch;margin:0 0 20px;font-size:clamp(16px,1.22vw,
 .outline{border:1px solid #ffffff73;color:var(--white);background:#07172680}
 .outline:hover{border-color:var(--white);background:#213142}
 .release{margin-top:19px;color:#cfdae1;font-size:11px;letter-spacing:1.25px}
+.lead p.smartscreen{max-width:430px;margin:9px 0 0;color:#cfdae1;font-size:13px;line-height:1.45}
 .trackbar{border-block:1px solid var(--line);background:#0b1c2a}
 .trackbar .wrap{height:98px;justify-content:space-between;position:relative}
 .trackbar .wrap:before{content:"";position:absolute;left:1%;right:1%;height:2px;background:#41505b}
@@ -328,3 +329,21 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
  .compare span{font-size:11px;top:8px;left:8px;padding:4px 7px}
  .compare span+span{right:8px}
 }
+
+#letter{width:min(650px,94vw);max-height:92vh;max-height:92dvh;overflow:hidden;background:#0b2031;border:1px solid #ffffff36;border-radius:16px;box-shadow:0 24px 100px #0009;--pad:clamp(18px,4vw,36px)}
+#letter[open]{display:flex;flex-direction:column}
+#letter::backdrop{background:#020a12c9;backdrop-filter:blur(5px)}
+#letter form{flex:none;align-items:center;justify-content:space-between;margin:0;padding:22px var(--pad) 14px;gap:12px}
+#letterTitle{font-size:clamp(26px,5vw,36px);margin:0;color:var(--gold);line-height:1.25}
+#letter form button{flex:none;border-color:var(--line)}
+.letterText{overflow:auto;overscroll-behavior:contain;padding:0 var(--pad);outline-offset:-3px}
+.letterText p{font-size:clamp(15px,2vw,16px);line-height:1.55;margin:0 0 14px;color:#e5edf1}
+.letterText strong{color:var(--white);font-weight:800}
+.letterText .signoff{font-weight:800;color:var(--gold)}
+.letterFoot{flex:none;padding:0 var(--pad) 22px}
+.waitTrack{height:3px;background:#ffffff20;margin:2px 0 16px}
+.waitTrack div{height:100%;background:var(--gold);transform-origin:left}
+#getGame{width:100%}
+#getGame:disabled{opacity:1;color:#e4ebf1;background:#20384a;transform:none;box-shadow:none}
+.readyStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-height:700px),(max-width:480px){#letter form{padding-block:12px}.letterFoot{padding-bottom:14px}.waitTrack{margin-bottom:10px}}
