@@ -65,6 +65,10 @@
  const shared=new URLSearchParams(location.search).get('line');
  if(shared)track('Arrived via shared line '+shared.split('-')[0]);
 
+ // Only the confirmed Windows request counts as a download, never the timer.
+ document.addEventListener('game-download-open',()=>track('Download: Dialog opened'));
+ document.addEventListener('game-download-request',()=>track('Click: Download'));
+
  // Clicks
  const clicks=[
   ['a[href*="instagram.com"]','Click: Instagram'],

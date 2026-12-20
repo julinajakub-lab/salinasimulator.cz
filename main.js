@@ -128,6 +128,7 @@ if(/^https:\/\//.test(download)){
   deadline=performance.now()+10000;
   tick();
   letter.showModal();
+  document.dispatchEvent(new Event('game-download-open'));
   $('.letterText').scrollTop=0;
  };
  letter.onclose=()=>{clearTimeout(timer);getGame.disabled=true};
@@ -139,6 +140,7 @@ if(/^https:\/\//.test(download)){
  getGame.onclick=()=>{
   if(!letter.open||getGame.disabled||performance.now()<deadline)return;
   letter.close();
+  document.dispatchEvent(new Event('game-download-request'));
   location.assign(download);
  };
  // Windows SmartScreen warns on first launch because the game has no paid code-signing certificate.
