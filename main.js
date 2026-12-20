@@ -100,9 +100,10 @@ const download=document.body.dataset.download;
 if(/^https:\/\//.test(download)){
  const set=(selector,cs,en)=>{const el=$(selector);el.textContent=cs;el.dataset.en=en};
  set('.eyebrow span','Právě vyšlo','Available now');
- set('.release','Zdarma · Windows 10 a 11 · 64 bitů','Free · Windows 10 and 11 · 64-bit');
+ const size=document.body.dataset.size||'';
+ set('.release','Zdarma · Jen pro počítač · Windows 10 a 11'+(size&&' · '+size),'Free · PC only · Windows 10 and 11'+(size&&' · '+size));
  set('#availability summary','Kde stáhnu hru?','Where can I get the game?');
- set('#availability p','V horní části stránky klikni na Stáhnout zdarma. Po 10 sekundách zvol Stáhnout pro Windows. Rozbal celý archiv a spusť Šalina Simulator.','Click Download free at the top. After 10 seconds, choose Download for Windows, extract the full archive and launch Šalina Simulator.');
+ set('#availability p','Na počítači s Windows klikni nahoře na Stáhnout zdarma a po 10 sekundách zvol Stáhnout pro Windows'+(size&&' (ZIP, '+size+')')+'. Rozbal celý archiv do nové složky a spusť SalinaSimulator.exe. První načtení může trvat asi půl minuty. Nápovědu otevřeš klávesou F1.','On a Windows PC, click Download free at the top and after 10 seconds choose Download for Windows'+(size&&' (ZIP, '+size+')')+'. Extract the whole archive into a new folder and run SalinaSimulator.exe. The first load can take about half a minute. Press F1 for help.');
  set('#pricing p','Ne. Základní hra je zdarma. Příspěvek na vývoj je dobrovolný.','No. The base game is free. Tips are optional.');
  const a=document.createElement('button');a.className='btn gold';a.setAttribute('aria-haspopup','dialog');a.innerHTML='<svg><use href="#window"/></svg><span data-en="Download free">Stáhnout zdarma</span>';
  $('#watch').className='btn outline';$('.buttons a').remove();$('.buttons').prepend(a);
@@ -156,12 +157,57 @@ if(/^https:\/\//.test(download)){
   letter.close();
   document.dispatchEvent(new Event('game-download-request'));
   location.assign(download);
+  thanks();
+ };
+ // New pieces carry both languages, so the CZ/EN switch keeps working on them.
+ const both=(tag,cs,eng,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.dataset.cs=cs;el.dataset.en=eng;el.textContent=en?eng:cs;return el};
+ // After the download starts: what to do with the file, and one quiet mention of the ticket.
+ function thanks(){
+  $('.thanks')?.remove();
+  const box=document.createElement('aside');box.className='thanks';box.setAttribute('role','status');
+  const close=document.createElement('button');close.setAttribute('aria-label','Zavřít / Close');close.innerHTML='<svg><use href="#close"/></svg>';
+  close.onclick=()=>box.remove();
+  const link=both('a','Lístek pro Jakuba','A ticket for Jakub','btn gold');link.href='#podpora';link.onclick=()=>box.remove();
+  box.append(close,
+   both('strong','Hra se stahuje. Šťastnou cestu!','Your download has started. Have a great ride!'),
+   both('p','Rozbal celý archiv a spusť SalinaSimulator.exe.','Extract the whole archive and run SalinaSimulator.exe.'),
+   both('p','Hra je a zůstane zdarma. Jestli tě první směna bude bavit a vyděláváš, Jakubovi pomůže lístek na další vývoj.','The game is free and stays free. If you enjoy your first shift and you earn your own money, a ticket helps Jakub keep building.'),
+   link);
+  document.body.append(box);
+ }
+ // The game runs on Windows PCs only. Phones, tablets, Macs and Linux get a clear note and a way to send the link to a computer.
+ const sendLink=out=>async()=>{
+  const url=shareURL().href;
+  try{
+   if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({title:'Šalina Simulator',text:en?'Free Brno tram game for Windows PCs':'Hra zdarma pro počítač s Windows',url});return}
+   await navigator.clipboard.writeText(url);
+   out.dataset.cs='Odkaz je zkopírovaný. Pošli si ho e-mailem nebo zprávou.';out.dataset.en='Link copied. Email or message it to yourself.';
+   out.textContent=out.dataset[en?'en':'cs'];
+  }catch(e){if(e.name!=='AbortError'){delete out.dataset.cs;delete out.dataset.en;out.textContent=url}}
+ };
+ const sender=()=>{
+  const wrap=document.createElement('span');wrap.className='sendWrap';
+  const b=both('button','Poslat si odkaz na počítač','Send the link to my PC','sendLink');b.type='button';
+  const out=document.createElement('span');out.setAttribute('role','status');
+  b.onclick=sendLink(out);wrap.append(b,out);return wrap
  };
  // Windows SmartScreen warns on first launch because the game has no paid code-signing certificate.
  const warn=document.createElement('p');warn.className='smartscreen';
  warn.textContent='Windows může při prvním spuštění zobrazit modré varování. Klikni na „Další informace“ a pak na „Přesto spustit“.';
  warn.dataset.en='Windows may show a blue warning on first launch. Click “More info”, then “Run anyway”.';
  $('.release').after(warn);
+ if(!/Windows/i.test(navigator.userAgent)){
+  const phone=matchMedia('(pointer:coarse)').matches;
+  const note=document.createElement('div');note.className='pcnote';
+  note.append(
+   both('strong',phone?'Jsi na mobilu?':'Nejsi na Windows?',phone?'On your phone?':'Not on Windows?'),
+   both('p',phone?'Hra běží jen na počítači s Windows 10 nebo 11. Pošli si odkaz a stáhni ji tam.':'Hra běží jen na počítači s Windows 10 nebo 11. Na Macu ani Linuxu zatím ne.',phone?'The game runs only on Windows 10 or 11 PCs. Send yourself the link and download it there.':'The game runs only on Windows 10 or 11 PCs. Not on Mac or Linux yet.'),
+   sender());
+  warn.replaceWith(note);
+  const foot=document.createElement('div');foot.className='pcfoot';
+  foot.append(both('span','Soubor'+(size&&' ('+size+')')+' spustíš jen na počítači s Windows.','This file'+(size&&' ('+size+')')+' runs only on a Windows PC.'),sender());
+  $('.letterFoot').prepend(foot);
+ }
 }
 $$('[data-study]').forEach(b=>b.onclick=()=>openMedia(Number(b.dataset.study)));
 function readLine(){

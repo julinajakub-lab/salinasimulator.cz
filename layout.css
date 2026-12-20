@@ -357,3 +357,20 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
 #getGame:disabled{opacity:1;color:#e4ebf1;background:#20384a;transform:none;box-shadow:none}
 .readyStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:700px),(max-width:480px){#letter form{padding-block:12px}.letterFoot{padding-bottom:14px}.waitTrack{margin-bottom:10px}}
+
+/* PC-only note for phones and other systems, and the thank-you after a download */
+.pcnote{max-width:430px;margin-top:14px;padding:12px 14px;border:1px solid #ffb63280;border-radius:10px;background:#071725d9;font-size:14px;line-height:1.45}
+.pcnote strong{display:block;color:var(--gold);font-weight:800}
+.lead .pcnote p{margin:2px 0 8px;font-size:14px;color:var(--white)}
+.sendWrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.sendLink{min-height:32px;color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.sendWrap [role=status]{font-size:13px;color:var(--muted)}
+.pcfoot{margin-bottom:12px;font-size:13px;line-height:1.4;color:#cfdae1}
+.pcfoot>span{display:block}
+.thanks{position:fixed;z-index:60;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));padding:18px 44px 18px 18px;background:#0b2031;border:1px solid #ffb63280;border-radius:14px;box-shadow:0 18px 60px #000a;font-size:14px;line-height:1.45}
+.thanks strong{display:block;color:var(--gold);font-size:16px;font-weight:800}
+.thanks p{margin:6px 0 0}
+.thanks .btn{margin-top:14px;min-height:44px}
+.thanks>button{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:34px;height:34px}
+.thanks>button svg{width:16px;height:16px}
+.pcfoot{padding-top:10px;border-top:1px solid var(--line)}
