@@ -131,7 +131,21 @@ if(/^https:\/\//.test(download)){
   document.dispatchEvent(new Event('game-download-open'));
   $('.letterText').scrollTop=0;
  };
- letter.onclose=()=>{clearTimeout(timer);getGame.disabled=true};
+ // Keep one payment panel so the selected method and QR controls stay in sync.
+ const support=$('#letterSupport'),slot=$('#letterTicket'),ticket=$('#ticket'),home=ticket.parentElement;
+ function letterOptions(open){
+  support.setAttribute('aria-expanded',String(open));
+  support.textContent=open?(en?'Hide support options':'Skrýt možnosti podpory'):support.dataset[en?'en':'cs'];
+  slot.hidden=!open;
+  (open?slot:home).append(ticket);
+  if(open) slot.scrollIntoView({block:'nearest'});
+ }
+ support.onclick=()=>letterOptions(slot.hidden);
+ letter.onclose=()=>{
+  clearTimeout(timer);
+  getGame.disabled=true;
+  if(!slot.hidden) letterOptions(false);
+ };
  letter.onclick=e=>{
   if(e.target!==letter)return;
   const r=letter.getBoundingClientRect();
@@ -226,18 +240,8 @@ scenes.forEach(button => button.onclick = async () => {
  moveDivider();
 });
 
-function showTicket(open){
- const button=$('#askTicket');
- button.setAttribute('aria-expanded',String(open));
- button.firstElementChild.hidden=open;
- button.lastElementChild.hidden=!open;
- $('#ticket').hidden=!open;
- if(open) $('#ticket').scrollIntoView({block:'nearest'});
-}
-$('#askTicket').onclick=()=>showTicket($('#ticket').hidden);
-
 function coverStory(show){
- if(show) showTicket(false);
+
  const trigger=$('.secret');
  $('#podpora').classList.toggle('cover',show);
  trigger.setAttribute('aria-expanded',String(show));

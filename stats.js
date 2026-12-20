@@ -80,6 +80,9 @@
   ['#watch','Click: Watch gameplay'],
   ['#copy','Click: Copy website link'],
   ['a[href="#vyvoj"]','Click: Dev diary'],
+  ['#letterSupport[aria-expanded="false"]','Click: Support (download)'],
+  ['#pricing .tipLink','Click: Support (FAQ)'],
+  ['footer .tipLink','Click: Support (footer)'],
   ['.support','Click: Support (menu)'],
   ['#swap','Line: reversed direction']
  ];
@@ -127,14 +130,29 @@
   if(v.currentTime>=v.duration-0.6)trackOnce('Video: watched all');
  },true);
 
- // Ticket section: a QR code fully on screen for 5 seconds, email address copied
+ // Ticket section: at least 80% of a QR code visible for 5 seconds, email address copied
  if('IntersectionObserver' in window){
+  const images=document.querySelectorAll('#revolut img,#bank img');
   const timers=new Map();
+  const visible=img=>!document.hidden && getComputedStyle(img).visibility==='visible' &&
+   !document.querySelector('#podpora.cover') && (!document.querySelector('dialog[open]') || img.closest('dialog[open]'));
   const qr=new IntersectionObserver(entries=>entries.forEach(e=>{
-   clearTimeout(timers.get(e.target));
-   if(e.isIntersecting)timers.set(e.target,setTimeout(()=>trackOnce('QR on screen 5 s'),5000));
+   const img=e.target;
+   clearTimeout(timers.get(img));
+   if(e.intersectionRatio>=0.8 && visible(img))timers.set(img,setTimeout(()=>{
+    if(visible(img) && img.naturalWidth)trackOnce('QR on screen 5 s');
+   },5000));
   }),{threshold:0.8});
-  document.querySelectorAll('#revolut img,#bank img').forEach(img=>qr.observe(img));
+  const refresh=()=>{
+   qr.disconnect();
+   timers.forEach(id=>clearTimeout(id));
+   timers.clear();
+   images.forEach(img=>qr.observe(img));
+  };
+  document.addEventListener('visibilitychange',refresh);
+  const changes=new MutationObserver(refresh);
+  document.querySelectorAll('dialog,#podpora').forEach(el=>changes.observe(el,{attributes:true,attributeFilter:['open','class']}));
+  refresh();
  }
  document.addEventListener('copy',()=>{
   if(String(getSelection()||'').includes('@'))trackOnce('Copied: email address');

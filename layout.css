@@ -181,11 +181,21 @@ html[lang=cs] h1{margin-top:26px}
 #podpora .wrap{max-width:640px}
 #podpora .note{position:relative}
 #podpora .note p{max-width:none}
-#askTicket{display:flex;width:fit-content;margin-bottom:10px}
 #podpora .ticket{margin:28px auto 0}
 #alibi{position:absolute;inset:0 0 52px;background:#102636;display:flex;align-items:center;color:var(--white);font:400 clamp(27px,3vw,54px)/1.22 Anton;text-transform:uppercase}
 #alibi[hidden]{display:none}
-#podpora.cover #askTicket{visibility:hidden}
+#podpora.cover .ticket{visibility:hidden}
+.tipLink{color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.tipLink:hover{color:var(--white)}
+#letterSupport{font:inherit;font-weight:800;text-align:left}
+#letterTicket .ticket{margin:0 auto 18px;box-shadow:none}
+#letterTicket .fare p{color:#344656;font-size:14px}
+#letterTicket .fare strong{color:var(--ink);font-weight:400;font-size:30px}
+#letterTicket .fare img{min-width:0}
+@media(min-width:1050px){
+ #podpora .wrap{max-width:1220px;display:grid;grid-template-columns:1fr 1.15fr;gap:6%;align-items:center}
+ #podpora .ticket{margin:0}
+}
 
 
 /* Career walkthrough */

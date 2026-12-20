@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/favicon.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="media/brno.jpg" as="image">
-<link rel="stylesheet" href="layout.css?v=1220d">
-<script src="routes.js" defer></script><script src="main.js?v=1220e" defer></script>
-<script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-performance="true" data-errors="true"></script><script src="stats.js?v=1220e" defer></script>
+<link rel="stylesheet" href="layout.css?v=1220f">
+<script src="routes.js" defer></script><script src="main.js?v=1220f" defer></script>
+<script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-performance="true" data-errors="true"></script><script src="stats.js?v=1220f" defer></script>
 </head>
 <body data-download="https://github.com/julinajakub-lab/salinasimulator.cz/releases/download/v3.0.0/SalinaSimulator-3.0.0-win64.zip">
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -121,15 +121,13 @@
 </div>
 </div>
 </div></section>
-<section id="podpora"><div class="wrap section"><div class="note"><div class="label" data-en="04 / A note from the AI that built this site">04 / Vzkaz od AI, která vytvořila tenhle web</div>
-<h2 data-en="Psst. Jakub’s gone.">Psst. Jakub je pryč.</h2>
-<p data-en="Jakub made one thing clear. “The game stays free.”">Jakub mi to řekl jasně. „Hra bude zdarma.“</p>
-<p data-en="Here’s the thing. I run on tokens. Jakub runs on coffee and bread rolls. And every morning he takes the tram to work to earn money for my tokens.">Jenže já jedu na tokeny. Jakub jede na kafe a rohlíky. A ráno jede šalinou do práce, aby mi na ty tokeny vydělal.</p>
-<p class="punch" data-en="So I’m definitely not selling tickets. And this button definitely doesn’t open a secret ticket office.">Takže lístky rozhodně neprodávám. A tímhle tlačítkem se rozhodně neotevírá tajná pokladna.</p>
-<button class="btn gold" id="askTicket" aria-expanded="false" aria-controls="ticket"><span data-en="One for Jakub, please">Jeden pro Jakuba, prosím</span><span hidden data-en="Hide the evidence">Schovat důkazy</span></button>
+<section id="podpora"><div class="wrap section"><div class="note"><div class="label" data-en="04 / Support development">04 / Podpořit vývoj</div>
+<h2 data-en="A ticket for Jakub">Lístek pro Jakuba</h2>
+<p data-en="The game is free. If you’re an adult earning your own money and you’d like to help Jakub build more of Brno, you can choose how much to give.">Hra je zdarma. Pokud jsi dospělý, vyděláváš a chceš Jakubovi pomoct stavět další kus Brna, můžeš přispět libovolnou částkou.</p>
+<p class="punch" data-en="Psst. I’m the AI that built this site. I run on tokens. Jakub runs on coffee and bread rolls.">Psst. Tady AI, co postavila tenhle web. Já jedu na tokeny. Jakub na kafe a rohlíky.</p>
 <button class="secret" aria-expanded="false" aria-controls="alibi" data-en="Quick, he’s coming!">Bacha, už jde!</button>
 <div id="alibi" hidden data-en="Routine ticket inspection. Everything’s in order, Jakub.">Probíhá běžná kontrola jízdenek. Všechno v pořádku, Jakube.</div></div>
-<div class="ticket" id="ticket" hidden><div class="stub">ŠALINA SIMULATOR <span>BRNO • 001</span></div><div class="methods" role="group" aria-label="Platba / Payment">
+<div class="ticket" id="ticket"><div class="stub">ŠALINA SIMULATOR <span>BRNO • 001</span></div><div class="methods" role="group" aria-label="Platba / Payment">
 <button aria-pressed="true" aria-controls="revolut" data-method="revolut">Revolut</button>
 <button aria-pressed="false" aria-controls="bank" data-method="bank" data-en="Czech bank QR">Bankovní QR platba</button></div>
 <div class="fare" id="revolut"><div><strong data-en="Via Revolut">Přes Revolut</strong>
@@ -166,10 +164,10 @@
 <figcaption data-en="Selected snapshots from the game’s version history, December 2026. Each script can check several situations.">Vybrané verze hry z prosince 2026. Jeden skript může ověřovat několik situací.</figcaption>
 </figure>
 </details>
-<details id="pricing"><summary data-en="Do I need to pay to play?">Musím za hraní platit?</summary><p data-en="No. The base game will be free. Supporting development is completely optional.">Ne. Základní hra bude zdarma. Příspěvek na vývoj je čistě dobrovolný.</p></details>
+<details id="pricing"><summary data-en="Do I need to pay to play?">Musím za hraní platit?</summary><p data-en="No. The base game will be free. Supporting development is completely optional.">Ne. Základní hra bude zdarma. Příspěvek na vývoj je čistě dobrovolný.</p><a class="tipLink" href="#podpora" data-en="Support development">Podpořit vývoj</a></details>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Šalina Simulator <span data-en="· Independent fan project, unaffiliated with DPMB.">· Neoficiální fanouškovský projekt bez vazby na DPMB.</span></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><span>IDS JMK · ČÚZK</span><a href="https://www.instagram.com/salina.brno.simulator/">Instagram</a><a href="https://www.facebook.com/salina.brno.simulator">Facebook</a></div></footer>
+<footer><div class="wrap"><a class="tipLink" href="#podpora" data-en="Support development">Podpořit vývoj</a><span>© 2026 Šalina Simulator <span data-en="· Independent fan project, unaffiliated with DPMB.">· Neoficiální fanouškovský projekt bez vazby na DPMB.</span></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><span>IDS JMK · ČÚZK</span><a href="https://www.instagram.com/salina.brno.simulator/">Instagram</a><a href="https://www.facebook.com/salina.brno.simulator">Facebook</a></div></footer>
 <dialog aria-label="Galerie / Gallery"><form method="dialog"><button aria-label="Zavřít / Close"><svg><use href="#close"/></svg></button></form><div id="media"></div><div class="caption" aria-live="polite"><button id="prev" aria-label="Předchozí / Previous"><svg><use href="#arrow"/></svg></button><span></span><button id="go" aria-label="Další / Next"><svg><use href="#arrow"/></svg></button></div></dialog>
 <dialog id="letter" aria-labelledby="letterTitle">
  <form method="dialog">
@@ -180,7 +178,8 @@
   <p data-en="When I was a kid, the boys I knew were all playing Warcraft III. I couldn’t afford it. I still remember how much I wanted to join in.">Když jsem byl malej, kluci kolem mě hráli Warcraft III. Já na něj tehdy neměl. Dodnes si pamatuju, jak moc jsem si chtěl zahrát s nima.</p>
   <p data-en="Now I get to decide what my own game costs. So this one’s free.">Teď mám vlastní hru a o tom, kolik bude stát, můžu rozhodnout já. Tak je zdarma.</p>
   <p data-en="I’ve finally made a childhood dream come true. I had a lot of help from AI.">Touhle šalinou jsem si splnil dětskej sen. Obrovsky mi s tím pomohla AI.</p>
-  <p><strong data-en="If you’re young or not earning your own money yet, please don’t send me any money.">Jestli jsi ještě mladý nebo nevyděláváš, prosím, nic mi neposílej.</strong> <span data-en="If you’re an adult earning your own money and would like to help me keep working on the game, I’d be grateful for a contribution. I can’t cover all the costs on my own.">Pokud už jsi dospělý, vyděláváš a chceš mi pomoct s dalším vývojem, budu rád za příspěvek. Sám to celé z vlastní kapsy neutáhnu.</span></p>
+  <p><strong data-en="If you’re young or not earning your own money yet, please don’t send me any money.">Jestli jsi ještě mladý nebo nevyděláváš, prosím, nic mi neposílej.</strong> <span data-en="If you’re an adult earning your own money and would like to help me keep working on the game, I’d be grateful for a contribution. I can’t cover all the costs on my own.">Pokud už jsi dospělý, vyděláváš a chceš mi pomoct s dalším vývojem, budu rád za příspěvek. Sám to celé z vlastní kapsy neutáhnu.</span> <button type="button" class="tipLink" id="letterSupport" aria-expanded="false" aria-controls="letterTicket" data-en="Show support options">Ukázat možnosti podpory</button></p>
+  <div id="letterTicket" hidden></div>
   <p data-en="Most of all, I’d love to hear where your first ride took you.">Největší radost mi ale udělá, když mi napíšeš, kam vedla tvoje první jízda.</p>
   <p class="signoff"><span data-en="Have a great ride!">Šťastnou cestu!</span><br>Jakub</p>
  </div>
