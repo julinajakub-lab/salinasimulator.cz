@@ -184,12 +184,23 @@ scenes.forEach(button => button.onclick = async () => {
  moveDivider();
 });
 
+function showTicket(open){
+ const button=$('#askTicket');
+ button.setAttribute('aria-expanded',String(open));
+ button.firstElementChild.hidden=open;
+ button.lastElementChild.hidden=!open;
+ $('#ticket').hidden=!open;
+ if(open) $('#ticket').scrollIntoView({block:'nearest'});
+}
+$('#askTicket').onclick=()=>showTicket($('#ticket').hidden);
+
 function coverStory(show){
+ if(show) showTicket(false);
  const trigger=$('.secret');
  $('#podpora').classList.toggle('cover',show);
  trigger.setAttribute('aria-expanded',String(show));
  $('#alibi').hidden=!show;
- for(const el of $$('#podpora .label,#podpora h2,#podpora .split>div:first-child>p'))el.style.visibility=show?'hidden':'';
+ for(const el of $$('#podpora .label,#podpora h2,#podpora .note>p'))el.style.visibility=show?'hidden':'';
  trigger.textContent=show?(en?'All clear. Come back!':'Už je pryč. Vrať se!'):trigger.dataset[en?'en':'cs'];
 }
 $('.secret').onclick=()=>coverStory($('#alibi').hidden);
