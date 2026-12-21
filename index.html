@@ -20,13 +20,12 @@
 <script src="routes.js" defer></script><script src="main.js?v=1221r" defer></script>
 <script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-performance="true" data-errors="true"></script><script src="stats.js?v=1220g" defer></script>
 <style>
-.christmasNotice{background:#fff4d8;color:#102537;text-align:center;padding:16px 18px;font:500 clamp(16px,1.25vw,18px)/1.45 Manrope,sans-serif}
-.christmasNotice p{color:inherit;margin:5px auto;max-width:85ch;text-wrap:pretty}
-.christmasNotice b{font-weight:800;color:#98251e}
-.christmasNotice .greeting{font-size:1.25em}
+.releaseNotice{background:#fff4d8;color:#102537;text-align:center;padding:12px 18px;font:500 clamp(15px,1.1vw,17px)/1.45 Manrope,sans-serif}
+.releaseNotice p{color:inherit;margin:3px auto 0;max-width:95ch;text-wrap:balance}
+.releaseNotice b{font-weight:800;color:#98251e;font-size:1.2em}
 </style>
 </head>
-<body data-download="paused" data-size="177 MB">
+<body data-download="https://github.com/julinajakub-lab/salinasimulator.cz/releases/download/v3.0.1/SalinaSimulator-3.0.1-win64.zip" data-size="183 MB">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
@@ -47,14 +46,12 @@
 <a class="support" href="#podpora"><svg><use href="#heart"/></svg><span data-en="Support">Podpořit</span></a>
 <button id="menu" aria-controls="primary" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </div></header>
-<aside class="christmasNotice" hidden>
-<b class="greeting" data-en="I know it’s past 15:00. I’m sorry for the delay!">Vím, že už je po 15:00. Omlouvám se za zpoždění!</b>
-<p data-en="I’m doing everything I can to get the game back up for download as soon as possible.">Dělám všechno pro to, abyste si hru mohli co nejdřív zase stáhnout.</p>
-<b data-en="Please give me a few more minutes. Thanks for your patience! ❤️">Dejte mi prosím ještě pár minut. Díky za trpělivost! ❤️</b>
+<aside class="releaseNotice">
+<b data-en="Version 3.0.1 is out!">Verze 3.0.1 je venku!</b>
+<p data-en="Enjoy lower fines in career mode, new T3 sounds and in-game update notices.">V kariéře tě čekají nižší pokuty, v T3 nové zvuky a ve hře upozornění na nové verze.</p>
+<p data-en="Playing 3.0.0? Download 3.0.1 manually once. Your saves will carry over.">Hraješ 3.0.0? Stáhni si 3.0.1 jednou ručně. Uložené hry ti zůstanou.</p>
+<p data-en="I’m still working on traffic fixes. The game will let you know when they’re ready.">Na opravách dopravy ještě pracuju. Až vyjdou, hra ti dá vědět.</p>
 </aside>
-<script>
-document.querySelector('.christmasNotice').hidden = document.body.dataset.download !== 'paused';
-</script>
 <a class="gift-link" href="/tyden/" data-umami-event="Weekly story"><span data-en="Another week behind us">Další týden za námi</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <main>
 <section class="hero">
