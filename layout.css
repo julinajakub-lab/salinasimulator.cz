@@ -374,3 +374,12 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
 .thanks>button{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:34px;height:34px}
 .thanks>button svg{width:16px;height:16px}
 .pcfoot{padding-top:10px;border-top:1px solid var(--line)}
+
+/* 21 Dec 2026: download paused (revert with the commit) */
+.paused{display:inline-flex;align-items:center;gap:8px}
+.btn.uc{background:repeating-linear-gradient(45deg,#ffb632 0 14px,#1d1d1b 14px 28px);color:#fff;text-shadow:0 1px 3px #000,0 0 6px #000;cursor:default;border:2px solid #ffb632}
+.ucinfo{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid #faf0db;background:transparent;color:#faf0db;font:italic 700 16px/1 Georgia,serif;cursor:pointer}
+.ucinfo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.ucinfo[aria-expanded=true]{background:#faf0db;color:#1d1d1b}
+.lead p.ucnote{max-width:430px;margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:#00000080;color:#faf0db;font-size:14px;line-height:1.45}
+@media(max-width:700px){.buttons{flex-wrap:wrap}.paused{flex:1 1 100%}.paused .btn.uc{flex:auto}}
