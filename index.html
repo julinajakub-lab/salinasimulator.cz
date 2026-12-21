@@ -17,7 +17,7 @@
 <link rel="icon" href="media/favicon.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="media/brno.jpg" as="image">
 <link rel="stylesheet" href="layout.css?v=1221p">
-<script src="routes.js" defer></script><script src="main.js?v=1221p" defer></script>
+<script src="routes.js" defer></script><script src="main.js?v=1221q" defer></script>
 <script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-performance="true" data-errors="true"></script><script src="stats.js?v=1220g" defer></script>
 <style>
 .christmasNotice{background:#fff4d8;color:#102537;text-align:center;padding:16px 18px;font:500 clamp(16px,1.25vw,18px)/1.45 Manrope,sans-serif}
@@ -27,7 +27,7 @@
 </style>
 </head>
 <body data-download="paused" data-size="177 MB">
-<!-- 21 Dec 2026: download paused on Jakub's request (until 14:00 Prague time). Restore by reverting this commit. -->
+<!-- 21 Dec 2026: download paused on Jakub's request (until 15:00 Prague time). Restore by reverting this commit. -->
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
 <symbol id="tram" viewBox="0 0 40 48"><path d="M12 2h16M20 2l8 5-8 5-8-5zM9 39l-5 7m27-7 5 7M7 43h26"/><rect x="4" y="12" width="32" height="27" rx="6"/><path d="M4 29h32M4 18h32M20 18v11M10 34h2m16 0h2"/></symbol>
@@ -50,13 +50,13 @@
 <aside class="christmasNotice" hidden>
 <b class="greeting" data-en="A little Christmas magic in Brno!">V Brně se dějí vánoční zázraky!</b>
 <p data-en="I hoped five people would try the game and tell me what they thought. In just two hours, 300 of you downloaded it!">Doufal jsem, že si hru vyzkouší pět lidí a napíšou mi, jak se jim líbí. Za první dvě hodiny si ji stáhlo 300 z vás!</p>
-<p><b data-en="Please give me until 14:00 today (Prague time)">Dejte mi prosím čas do dnešních 14:00</b><span data-en=" to make sure you can download future updates smoothly.">, ať můžu zajistit, že si i další aktualizace stáhnete bez problémů.</span></p>
+<p><b data-en="Please give me until 15:00 today (Prague time)">Dejte mi prosím čas do dnešních 15:00</b><span data-en=" to make sure you can download future updates smoothly.">, ať můžu zajistit, že si i další aktualizace stáhnete bez problémů.</span></p>
 <b data-en="You’re amazing. Thank you all so much! ❤️">Jste úžasní. Moc vám všem děkuju! ❤️</b>
 </aside>
 <script>
 {
   const notice = document.querySelector('.christmasNotice');
-  const remaining = Date.parse('2026-12-21T14:00:00+01:00') - Date.now();
+  const remaining = Date.parse('2026-12-21T15:00:00+01:00') - Date.now();
   if (remaining > 0) {
     notice.hidden = false;
     setTimeout(() => { notice.hidden = true }, remaining);

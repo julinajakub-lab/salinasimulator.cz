@@ -97,16 +97,16 @@ function language(lang){
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>{language(b.dataset.lang);try{localStorage.setItem('salina-lang',b.dataset.lang)}catch{}});
 const download=document.body.dataset.download;
-// 21 Dec 2026: download paused on Jakub's request until 14:00 Prague time. Restore by reverting this commit.
+// 21 Dec 2026: download paused on Jakub's request until 15:00 Prague time. Restore by reverting this commit.
 if(download==='paused'){
  const set=(selector,cs,en)=>{const el=$(selector);el.textContent=cs;el.dataset.en=en};
  const make=(tag,cls,cs,eng)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(cs!==undefined){el.textContent=cs;el.dataset.en=eng}return el};
  set('.eyebrow span','Na chvilku mimo provoz','Briefly out of service');
- set('.release','Stažení nedostupné do 14:00 (21. 12.)','Download unavailable until 2 p.m. (21 Dec)');
+ set('.release','Stažení nedostupné do 15:00 (21. 12.)','Download unavailable until 3 p.m. (21 Dec)');
  set('#availability summary','Kdy si hru stáhnu?','When can I download the game?');
- set('#availability p','Stažení je dočasně pozastavené, do dneška 14:00 (21. prosince). Opravuju pár věcí a pak bude hra zase ke stažení přímo tady.','The download is paused until 2 p.m. today (21 December, Prague time). I’m fixing a few things, then the game will be back right here.');
+ set('#availability p','Stažení je dočasně pozastavené, do dneška 15:00 (21. prosince). Opravuju pár věcí a pak bude hra zase ke stažení přímo tady.','The download is paused until 3 p.m. today (21 December, Prague time). I’m fixing a few things, then the game will be back right here.');
  const wrap=make('div','paused');
- const sign=make('span','btn uc','🚧 Ve výstavbě · do 14:00','🚧 Under construction · until 2 p.m.');
+ const sign=make('span','btn uc','🚧 Ve výstavbě · do 15:00','🚧 Under construction · until 3 p.m.');
  const info=document.createElement('button');info.type='button';info.className='ucinfo';info.textContent='i';
  info.setAttribute('aria-label','Informace / Info');info.setAttribute('aria-expanded','false');info.setAttribute('aria-controls','ucNote');
  const note=make('p','ucnote','Hej, nečekal jsem, že tu hru budete hrát tři stovky. Čekal jsem tak čtyři nebo pět lidí. Dejte mi chvilku, musím něco opravit.','Hey, I didn’t expect 300 of you to play the game. I was expecting like 4 or 5 people. Give me a second, I need to repair something.');
