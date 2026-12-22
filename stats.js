@@ -5,10 +5,11 @@
    and the ticket section. If the Umami script is missing or blocked, nothing here is sent.
    Jakub's "don't count me" link (?nepocitej, undo with ?pocitej) is set by the small script in <head>. */
 (()=>{
- // Until 1 Jan 2027 only downloads and support are sent, so the free Umami plan's monthly limit lasts to the end of December.
- const saving=Date.now()<Date.parse('2027-01-01T00:00:00Z');
+ // Jakub, 22 Dec 2026: keep the stats heavily trimmed, so the free Umami plan's monthly limit lasts.
+ // Only downloads and support are sent; set essentialOnly to false to send everything below again.
+ const essentialOnly=true;
  const essential=/^(Download:|Click: (Download|Support|Bank tab|Open Revolut|Save bank QR|Send link)|QR on screen|Copied: email)/;
- const track=(name,data)=>{if(saving&&!essential.test(name))return;try{window.umami&&window.umami.track(name,data)}catch{}};
+ const track=(name,data)=>{if(essentialOnly&&!essential.test(name))return;try{window.umami&&window.umami.track(name,data)}catch{}};
  const once=new Set();
  const trackOnce=name=>{if(once.has(name))return;once.add(name);track(name)};
  const $=s=>document.querySelector(s);
