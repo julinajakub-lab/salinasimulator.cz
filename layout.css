@@ -251,12 +251,12 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
 @media(max-width:700px){.trackbar .wrap:before{left:10%;right:6%}}
 
 .ticket{transform:none}
-.methods{display:flex;margin:5% 5% 0;border:1px solid #07172555;border-radius:7px;overflow:hidden}
-.methods button{flex:1;min-height:44px;font-weight:800;font-size:14px}
-.methods button[aria-pressed=true]{background:var(--ink);color:var(--white)}
-.methods button:focus-visible{outline-offset:-4px}
+.alternative{border:0;border-top:1px solid #07172533}
+.alternative[open]{padding-bottom:0}
+.alternative summary{align-items:center;font-size:14px;padding:12px 5%;color:#344656}
+.alternative summary:after{color:inherit;font-size:18px}
+.alternative summary:hover{text-decoration:underline}
 .fare{padding:5%;gap:16px}
-.fare[hidden]{display:none}
 .fare img{display:block;width:min(44%,222px);background:white;flex:none}
 #bank img{padding:16px}
 .fare small{display:block;font:600 12px/1.5 Manrope;margin-top:12px;overflow-wrap:anywhere}
@@ -264,11 +264,9 @@ html[lang=en] .buttons .btn{font-size:12px;padding:0 6px;gap:5px}
 .fare p{margin:12px 0 16px}
 @media(max-width:700px){
  .fare{display:block;padding:7%}
- #revolut img{display:none}
  #revolut .desk-only{display:none}
  #revolut p{margin-top:10px}
- #bank img{margin:18px auto 0;width:min(100%,226px)}
- .methods button{font-size:13px}
+ .fare img{margin:18px auto 0;width:min(100%,226px)}
 }
 .gift-link{display:flex;align-items:center;justify-content:center;gap:12px;padding:11px 8px;background:var(--gold);color:var(--ink);font:800 clamp(13px,1.35vw,16px)/1.4 Manrope,sans-serif}
 .gift-link:hover span{text-decoration:underline;text-underline-offset:3px}

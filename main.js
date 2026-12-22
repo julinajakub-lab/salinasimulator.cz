@@ -318,15 +318,6 @@ function coverStory(show){
 $('.secret').onclick=()=>coverStory($('#alibi').hidden);
 $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>coverStory(false)));
 
-const methods = $$('.methods button');
-methods.forEach(button => button.onclick = () => {
- for (const option of methods) {
-  const active = option === button;
-  option.setAttribute('aria-pressed',String(active));
-  document.getElementById(option.dataset.method).hidden = !active;
- }
-});
-
 // Phones: "Download QR" opens the phone's share menu, so the QR can be saved to Photos
 // and then loaded in the banking app. Elsewhere (or if sharing fails) it is a normal download.
 const saveQr = document.getElementById('saveQr');
@@ -339,7 +330,7 @@ const prepareQr = () => {
   if (navigator.canShare({files: [f]})) qrFile = f;
  }).catch(() => {});
 };
-document.querySelector('[data-method="bank"]').addEventListener('click', prepareQr);
+prepareQr();
 saveQr.addEventListener('click', e => {
  if (!qrFile) return;
  e.preventDefault();
