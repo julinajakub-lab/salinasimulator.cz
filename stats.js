@@ -1,11 +1,14 @@
 /* Visitor stats for Umami (no cookies, no personal data).
    Umami counts visits, sources, countries and devices by itself.
-   This file adds: sections reached, time on the page and per section, scroll depth,
+   This file adds: sections reached, time on the page, scrolled to the bottom,
    button clicks, tram lines, the gameplay video, gallery photos, language, FAQ questions
    and the ticket section. If the Umami script is missing or blocked, nothing here is sent.
    Jakub's "don't count me" link (?nepocitej, undo with ?pocitej) is set by the small script in <head>. */
 (()=>{
- const track=(name,data)=>{try{window.umami&&window.umami.track(name,data)}catch{}};
+ // Until 1 Jan 2027 only downloads and support are sent, so the free Umami plan's monthly limit lasts to the end of December.
+ const saving=Date.now()<Date.parse('2027-01-01T00:00:00Z');
+ const essential=/^(Download:|Click: (Download|Support|Bank tab|Open Revolut|Save bank QR|Send link)|QR on screen|Copied: email)/;
+ const track=(name,data)=>{if(saving&&!essential.test(name))return;try{window.umami&&window.umami.track(name,data)}catch{}};
  const once=new Set();
  const trackOnce=name=>{if(once.has(name))return;once.add(name);track(name)};
  const $=s=>document.querySelector(s);
@@ -22,43 +25,30 @@
   history.replaceState(null,'',url.pathname+url.search+url.hash);
  }
 
- // Sections reached (once each per page load); remembers which section is on screen for the time per section
+ // Sections reached (once each per page load)
  const sections={hra:'Game',linky:'Routes',galerie:'Gallery',vyvoj:'Dev diary',podpora:'Support',faq:'FAQ'};
- const onScreen=new Set(),spent={};
  if('IntersectionObserver' in window){
   const seen=new IntersectionObserver(entries=>entries.forEach(e=>{
-   const id=e.target.id;
-   if(e.isIntersecting){trackOnce('Section: '+sections[id]);onScreen.add(id)}
-   else onScreen.delete(id)
+   if(!e.isIntersecting)return;
+   trackOnce('Section: '+sections[e.target.id]);seen.unobserve(e.target)
   }),{rootMargin:'-45% 0px -45% 0px'});
   Object.keys(sections).forEach(id=>{const el=document.getElementById(id);if(el)seen.observe(el)});
  }
 
- // Time on the page and per section, counted only while the tab is visible
+ // Time on the page, counted only while the tab is visible.
+ // Loading speed, time per section and 25/50/75% scroll were removed on 22 Dec 2026 to save the free Umami plan's monthly limit.
  const marks=[[30,'Stayed 30 s'],[60,'Stayed 1 min'],[180,'Stayed 3 min'],[300,'Stayed 5 min']];
  let seconds=0;
  setInterval(()=>{
   if(document.visibilityState!=='visible')return;
   seconds++;
   if(marks.length&&seconds===marks[0][0])track(marks.shift()[1]);
-  onScreen.forEach(id=>{spent[id]=(spent[id]||0)+1});
  },1000);
- const bucket=s=>s<10?null:s<30?'10-30 s':s<60?'30-60 s':s<180?'1-3 min':'3+ min';
- let timesSent=false;
- const sendTimes=()=>{
-  if(timesSent)return;timesSent=true;
-  Object.entries(spent).forEach(([id,s])=>{const b=bucket(s);if(b)track('Time in '+sections[id]+': '+b)});
- };
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')sendTimes()});
- addEventListener('pagehide',sendTimes);
 
- // Scroll depth
- const depths=[25,50,75,100];
+ // Scrolled to the very bottom
  addEventListener('scroll',()=>{
   const max=document.documentElement.scrollHeight-innerHeight;
-  if(max<=0)return;
-  const pct=scrollY/max*100;
-  while(depths.length&&pct>=depths[0]-1)track('Scrolled '+depths.shift()+'%');
+  if(max>0&&scrollY/max>=.99)trackOnce('Scrolled 100%');
  },{passive:true});
 
  // Arrived through a shared tram line link
