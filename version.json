@@ -1,6 +1,6 @@
 {
-  "latest": "3.0.1",
+  "latest": "3.0.2",
   "download_url": "https://salinasimulator.cz/",
-  "notes_cs": "Nižší pokuty v kariéře, nové zvuky T3, rádio Šalina FM a upozornění na nové verze.",
-  "notes_en": "Lower career fines, new T3 sounds, Šalina FM radio and in-game update notices."
+  "notes_cs": "Opravená mapa Brna, chytřejší doprava a přehlednější pokoj. Kariéra ti zůstane.",
+  "notes_en": "A repaired map of Brno, smarter traffic and a clearer room. Your career is kept."
 }
