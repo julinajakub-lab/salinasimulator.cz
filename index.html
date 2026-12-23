@@ -21,13 +21,14 @@
 <script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-errors="true"></script><script src="stats.js?v=bank1" defer></script>
 <style>
 .releaseNotice{background:#fff4d8;color:#102537;text-align:center;padding:12px 18px;font:500 clamp(15px,1.1vw,17px)/1.45 Manrope,sans-serif}
-.releaseNotice p{color:inherit;margin:3px auto 0;max-width:95ch;text-wrap:balance}
 .releaseNotice b{font-weight:800;color:#98251e;font-size:1.2em}
 .releaseNotice a{display:inline-block;margin-left:.65em;font-weight:800;text-decoration:underline;text-underline-offset:.2em}
+.paper .tipLink{color:#94321e}
 #stahnout{scroll-margin-top:100px}
+@media(min-width:851px) and (max-width:1250px){#primary{gap:1.35vw;font-size:clamp(12px,1.42vw,15px)}}
 </style>
 </head>
-<body data-download="https://github.com/julinajakub-lab/salinasimulator.cz/releases/download/v3.0.1/SalinaSimulator-3.0.1-win64.zip" data-size="183 MB">
+<body data-download="https://github.com/julinajakub-lab/salinasimulator.cz/releases/download/v3.0.2/SalinaSimulator-3.0.2-win64.zip" data-size="184 MB">
 
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
 <defs>
@@ -43,16 +44,13 @@
 </defs></svg>
 <header id="top"><div class="wrap bar">
 <a class="brand" href="#top"><svg><use href="#tram"/></svg><span>ŠALINA<small>SIMULATOR</small></span></a>
-<nav id="primary"><a href="#vyvoj" data-en="Dev diary">Z vývoje</a><a href="#hra" data-en="The game">O hře</a><a href="#linky" data-en="Routes">Linky</a><a href="#galerie" data-en="Gallery">Galerie</a><a href="#faq">FAQ</a></nav>
+<nav id="primary"><a href="zmeny/" data-en="Patch notes">Přehled změn</a><a href="denik/" data-en="Jakub’s diary">Jakubův deník</a><a href="#hra" data-en="The game">O hře</a><a href="#linky" data-en="Routes">Linky</a><a href="#galerie" data-en="Gallery">Galerie</a><a href="#faq">FAQ</a></nav>
 <div class="tools"><div class="lang"><button data-lang="cs" aria-pressed="true">CZ</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
 <a class="support" href="#podpora"><svg><use href="#heart"/></svg><span data-en="Support">Podpořit</span></a>
 <button id="menu" aria-controls="primary" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
 </div></header>
 <aside class="releaseNotice">
-<b data-en="Version 3.0.1 is ready. Thank you for your patience!">Verze 3.0.1 je připravená. Díky za trpělivost!</b> <a href="#stahnout" data-en="Download ↓">Stáhnout ↓</a>
-<p data-en="Enjoy lower fines in career mode, new T3 sounds and in-game update notices.">V kariéře tě čekají nižší pokuty, v T3 nové zvuky a ve hře upozornění na nové verze.</p>
-<p data-en="Playing 3.0.0? Download 3.0.1 below, extract it into a new folder and run SalinaSimulator.exe from there. You can delete the old folder. Your saves stay on your PC and carry over automatically. From now on the game will tell you about new versions itself.">Hraješ 3.0.0? Stáhni si níže 3.0.1, rozbal ji do nové složky a hru spouštěj odtud. Starou složku můžeš smazat. Uložené hry zůstávají v počítači a načtou se samy. Od teď ti hra dá o nových verzích vědět sama.</p>
-<p data-en="I’m still working on traffic fixes. The game will let you know when they’re ready.">Na opravách dopravy ještě pracuju. Až vyjdou, hra ti dá vědět.</p>
+<b data-en="Version 3.0.2 is out.">Verze 3.0.2 je venku.</b> <a href="/zmeny/" data-en="What’s new →">Co je nového →</a>
 </aside>
 <a class="gift-link" href="/tyden/" data-umami-event="Weekly story"><span data-en="Another week behind us">Další týden za námi</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 <main>
@@ -90,7 +88,8 @@
 <button data-study="3" data-en="Timetable">Jízdní řád</button></div></div></section>
 <section id="vyvoj" class="paper">
 <div class="wrap section">
-<div class="label" data-en="Dev diary / 17 December 2026">Z vývoje / 17. prosince 2026</div>
+<a class="tipLink" href="denik/" data-en="Read Jakub’s diary →">Číst Jakubův deník →</a>
+<div class="label" style="margin-top:24px" data-en="Before &amp; after / 17 December 2026">Z vývoje / 17. prosince 2026</div>
 <div class="diary-head">
 <h2 data-en="Brno before and after.">Brno dřív a teď.</h2>
 <p id="compare-tip" data-en="Drag the divider or use the arrow keys.">Posuň dělicí čáru prstem, myší nebo šipkami.</p>
