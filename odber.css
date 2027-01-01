@@ -1,0 +1,44 @@
+/* Newsletter: the sign-up form (front page and /odber/), its status pages and /soukromi/. */
+#novinky{scroll-margin-top:20px}
+.signup{display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center}
+.signup h1,.signup h2{text-wrap:balance}
+.signup h1{font-size:clamp(46px,5.4vw,92px);line-height:1.15;margin:0 0 24px}
+.signup .label{margin-bottom:16px}
+.odberForm{background:#0b1c2a radial-gradient(#ffffff0c 1px,transparent 1px) 0 0/5px 5px;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:9px;padding:clamp(20px,3vw,38px);min-width:0}
+.odberForm label{display:block;font-weight:800;margin-bottom:8px}
+.odberRow{display:flex;gap:10px}
+.odberRow input{flex:1;min-width:0;min-height:55px;padding:0 16px;font:500 17px Manrope,Arial,sans-serif;color:var(--ink);background:var(--white);border:2px solid transparent;border-radius:7px;color-scheme:light}
+.odberRow input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.odberRow input[aria-invalid=true]{border-color:#e0523f}
+.odberForm .btn:disabled{opacity:.6;cursor:default}
+.odberForm .small{font-size:14px;line-height:1.55;max-width:none;margin:16px 0 0}
+.odberForm .small+.small{margin-top:8px}
+.odberForm a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.odberStatus{margin:0;max-width:none;color:var(--white);font-weight:700;font-size:16px}
+.odberStatus:not(:empty){margin-top:14px}
+.odberStatus.bad{color:#ffab9c}
+.odberForm.sent>:not(.odberStatus){display:none}
+.odberForm.sent .odberStatus{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.5}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.odberPage{padding-block:clamp(42px,6vw,104px)}
+.odberPage .back{display:inline-block;color:var(--gold);font-weight:800;margin-bottom:22px}
+.perks{list-style:none;padding:0;margin:26px 0 0;max-width:49ch}
+.perks li{all:unset;display:block;padding:13px 0;border-top:1px solid var(--line);color:#dce4e8}
+.perks li:before,.perks li:after{content:none}
+.perks strong{display:block;color:var(--white);font-weight:800}
+.oneColumn{max-width:760px}
+.oneColumn h1{font-size:clamp(46px,6vw,92px);line-height:1.15;margin:0 0 24px}
+.oneColumn h2{font-size:clamp(25px,2.6vw,36px);margin:36px 0 10px;line-height:1.25}
+.oneColumn p{max-width:64ch;line-height:1.75;color:#dce4e8}
+.oneColumn p a,.plainLink{color:var(--gold);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.oneColumn .buttons{margin-top:28px;flex-wrap:wrap}
+.newsLink{display:inline-block;margin-top:12px;color:var(--gold);font-weight:800;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:850px){
+ .signup{display:block}
+ .odberForm{margin-top:28px}
+}
+@media(max-width:480px){
+ .odberRow{display:block}
+ .odberRow input,.odberRow .btn{width:100%;box-sizing:border-box}
+ .odberRow .btn{margin-top:10px}
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="News by e-mail · Šalina Simulator">Novinky e-mailem · Šalina Simulator</title>
+<meta name="description" content="Jakub ti napíše, až vyjde nová verze hry. K tomu historka z vývoje. Nejvýš dvakrát za měsíc.">
+<link rel="canonical" href="https://salinasimulator.cz/odber/">
+<meta property="og:title" content="Novinky e-mailem · Šalina Simulator">
+<meta property="og:description" content="Jakub ti napíše, až vyjde nová verze hry. K tomu historka z vývoje. Nejvýš dvakrát za měsíc.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://salinasimulator.cz/odber/">
+<meta property="og:image" content="https://salinasimulator.cz/media/social.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../media/favicon.png">
+<link rel="stylesheet" href="../layout.css?v=bank1">
+<link rel="stylesheet" href="../journal.css">
+<link rel="stylesheet" href="../odber.css">
+<script defer src="../journal.js"></script><script defer src="../odber.js"></script>
+<script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-errors="true"></script>
+</head>
+<body>
+<svg hidden style="display:none"><defs><symbol id="tram" viewBox="0 0 40 48"><path d="M12 2h16M20 2l8 5-8 5-8-5zM9 39l-5 7m27-7 5 7M7 43h26"/><rect x="4" y="12" width="32" height="27" rx="6"/><path d="M4 29h32M4 18h32M20 18v11M10 34h2m16 0h2"/></symbol></defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="../"><svg><use href="#tram"/></svg><span>ŠALINA<small>SIMULATOR</small></span></a>
+<div class="tabs"><a href="../zmeny/" data-en="Patch notes">Přehled změn</a><a href="../denik/" data-en="Jakub’s diary">Jakubův deník</a></div>
+<div class="lang"><button data-lang="cs" aria-pressed="true">CZ</button><span>/</span><button data-lang="en" aria-pressed="false">EN</button></div>
+</div></header>
+<main class="wrap odberPage signup">
+<div>
+<a class="back" href="../" data-en="← Back to the game">← Zpátky ke hře</a>
+<h1 data-en="Next stop: your inbox.">Příští zastávka: tvoje schránka.</h1>
+<p data-en="Jakub writes when there’s something to say. Twice a month at most.">Jakub ti napíše, když je co říct. Nejvýš dvakrát za měsíc.</p>
+<ul class="perks">
+<li><strong data-en="A link to the game">Odkaz na hru</strong><span data-en="It comes right after you confirm. Handy if you’re on your phone now, because the game runs only on a PC.">Přijde hned po potvrzení. Hodí se, když jsi zrovna na mobilu a hra běží jen na počítači.</span></li>
+<li><strong data-en="New versions">Nové verze</strong><span data-en="What’s new in the game and why to download it again.">Co je ve hře nového a proč si ji stáhnout znovu.</span></li>
+<li><strong data-en="Stories from development">Historky z vývoje</strong><span data-en="Like the one about trams driving through a wall.">Třeba o šalinách, co jezdily skrz zeď.</span></li>
+</ul>
+</div>
+<form class="odberForm" method="post" action="BREVO_FORM_URL">
+<label for="odberEmail" data-en="Your e-mail">Tvůj e-mail</label>
+<div class="odberRow"><input id="odberEmail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required aria-describedby="odberStatus odberSouhlas">
+<button class="btn gold" type="submit" data-en="Send me the news">Posílej mi novinky</button></div>
+<div class="trap" aria-hidden="true"><label>Nevyplňuj / Leave empty<input name="email_address_check" type="text" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="locale" value="cs"><input type="hidden" name="html_type" value="simple">
+<p class="odberStatus" id="odberStatus" role="status"></p>
+<p class="small" id="odberSouhlas"><span data-en="By signing up you agree that Jakub may e-mail you about the game: new versions, stories from development and now and then a way to support it. Every e-mail has an unsubscribe link. Under 15? Sign up together with a parent. The e-mails are in Czech.">Přihlášením souhlasíš, že ti Jakub bude psát o hře: nové verze, historky z vývoje a občas i možnost ji podpořit. V každém e-mailu je odkaz na odhlášení. Ještě ti nebylo 15? Přihlas se spolu s rodičem.</span> <a href="../soukromi/" data-en="How your address is handled">Jak s tvou adresou zacházím</a></p>
+</form>
+</main>
+</body></html>

@@ -17,9 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/favicon.png"><link rel="apple-touch-icon" href="media/apple-touch-icon.png">
 <link rel="preload" href="media/brno.jpg" as="image">
-<link rel="stylesheet" href="layout.css?v=bank1">
-<script src="routes.js" defer></script><script src="main.js?v=310" defer></script>
-<script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-errors="true"></script><script src="stats.js?v=bank1" defer></script>
+<link rel="stylesheet" href="layout.css?v=bank1"><link rel="stylesheet" href="odber.css">
+<script src="routes.js" defer></script><script src="main.js?v=odber1" defer></script><script src="odber.js" defer></script>
+<script>try{if(/[?&]nepocitej\b/.test(location.search))localStorage.setItem('umami.disabled','1');if(/[?&]pocitej\b/.test(location.search))localStorage.removeItem('umami.disabled')}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="031ece35-1b80-441e-ae6e-48d99791774b" data-domains="salinasimulator.cz,www.salinasimulator.cz" data-errors="true"></script><script src="stats.js?v=odber1" defer></script>
 <style>
 .releaseNotice{background:#fff4d8;color:#102537;text-align:center;padding:12px 18px;font:500 clamp(15px,1.1vw,17px)/1.45 Manrope,sans-serif}
 .releaseNotice b{font-weight:800;color:#98251e;font-size:1.2em}
@@ -134,6 +134,20 @@
 </div>
 </div>
 </div></section>
+<section id="novinky"><div class="wrap section signup"><div>
+<div class="label" data-en="E-mail from Jakub">E-mail od Jakuba</div>
+<h2 data-en="Next stop: your inbox.">Příští zastávka: tvoje schránka.</h2>
+<p data-en="Jakub will write when a new version is out, and add a story from development. Twice a month at most.">Jakub ti napíše, až vyjde nová verze. K tomu přidá historku z vývoje. Nejvýš dvakrát za měsíc.</p></div>
+<form class="odberForm" method="post" action="BREVO_FORM_URL">
+<label for="odberEmail" data-en="Your e-mail">Tvůj e-mail</label>
+<div class="odberRow"><input id="odberEmail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required aria-describedby="odberStatus odberSouhlas">
+<button class="btn gold" type="submit" data-en="Send me the news">Posílej mi novinky</button></div>
+<div class="trap" aria-hidden="true"><label>Nevyplňuj / Leave empty<input name="email_address_check" type="text" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="locale" value="cs"><input type="hidden" name="html_type" value="simple">
+<p class="odberStatus" id="odberStatus" role="status"></p>
+<p class="small" id="odberSouhlas"><span data-en="By signing up you agree that Jakub may e-mail you about the game: new versions, stories from development and now and then a way to support it. Every e-mail has an unsubscribe link. Under 15? Sign up together with a parent. The e-mails are in Czech.">Přihlášením souhlasíš, že ti Jakub bude psát o hře: nové verze, historky z vývoje a občas i možnost ji podpořit. V každém e-mailu je odkaz na odhlášení. Ještě ti nebylo 15? Přihlas se spolu s rodičem.</span> <a href="soukromi/" data-en="How your address is handled">Jak s tvou adresou zacházím</a></p>
+</form>
+</div></section>
 <section id="podpora"><div class="wrap section"><div class="note"><div class="label" data-en="04 / Support development">04 / Podpořit vývoj</div>
 <h2 data-en="A ticket for Jakub">Lístek pro Jakuba</h2>
 <p data-en="The game is free. If you’re an adult earning your own money and you’d like to help Jakub build more of Brno, you can choose how much to give.">Hra je zdarma. Pokud jsi dospělý, vyděláváš a chceš Jakubovi pomoct stavět další kus Brna, můžeš přispět libovolnou částkou.</p>
@@ -181,7 +195,7 @@
 <details id="pricing"><summary data-en="Do I need to pay to play?">Musím za hraní platit?</summary><p data-en="No. The base game is free. Tips are optional.">Ne. Základní hra je zdarma. Příspěvek na vývoj je dobrovolný.</p><a class="tipLink" href="#podpora" data-en="Support development">Podpořit vývoj</a></details>
 </div></section>
 </main>
-<footer><div class="wrap"><a class="tipLink" href="#podpora" data-en="Support development">Podpořit vývoj</a><span>© 2026 Šalina Simulator <span data-en="· Independent fan project, unaffiliated with DPMB.">· Neoficiální fanouškovský projekt bez vazby na DPMB.</span></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><span>IDS JMK · ČÚZK</span><a href="https://www.instagram.com/salina.brno.simulator/">Instagram</a><a href="https://www.facebook.com/salina.brno.simulator">Facebook</a></div></footer>
+<footer><div class="wrap"><a class="tipLink" href="#podpora" data-en="Support development">Podpořit vývoj</a><span>© 2026 Šalina Simulator <span data-en="· Independent fan project, unaffiliated with DPMB.">· Neoficiální fanouškovský projekt bez vazby na DPMB.</span></span><a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a><span>IDS JMK · ČÚZK</span><a href="https://www.instagram.com/salina.brno.simulator/">Instagram</a><a href="https://www.facebook.com/salina.brno.simulator">Facebook</a><a href="odber/" data-en="News by e-mail">Novinky e-mailem</a><a href="soukromi/" data-en="Privacy">Soukromí</a></div></footer>
 <dialog aria-label="Galerie / Gallery"><form method="dialog"><button aria-label="Zavřít / Close"><svg><use href="#close"/></svg></button></form><div id="media"></div><div class="caption" aria-live="polite"><button id="prev" aria-label="Předchozí / Previous"><svg><use href="#arrow"/></svg></button><span></span><button id="go" aria-label="Další / Next"><svg><use href="#arrow"/></svg></button></div></dialog>
 <dialog id="letter" aria-labelledby="letterTitle">
  <form method="dialog">

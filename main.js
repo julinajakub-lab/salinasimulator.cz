@@ -188,11 +188,12 @@ if(/^https:\/\//.test(download)){
   const close=document.createElement('button');close.setAttribute('aria-label','Zavřít / Close');close.innerHTML='<svg><use href="#close"/></svg>';
   close.onclick=()=>box.remove();
   const link=both('a','Lístek pro Jakuba','A ticket for Jakub','btn gold');link.href='#podpora';link.onclick=()=>box.remove();
+  const news=both('a','Dej mi vědět o další verzi','Tell me about the next version','newsLink');news.href='odber/';
   box.append(close,
    both('strong','Hra se stahuje. Šťastnou cestu!','Your download has started. Have a great ride!'),
    both('p','Rozbal celý archiv a spusť SalinaSimulator.exe.','Extract the whole archive and run SalinaSimulator.exe.'),
    both('p','Hra je a zůstane zdarma. Jestli tě první směna bude bavit a vyděláváš, Jakubovi pomůže lístek na další vývoj.','The game is free and stays free. If you enjoy your first shift and you earn your own money, a ticket helps Jakub keep building.'),
-   link);
+   link,news);
   document.body.append(box);
  }
  // The game runs on Windows PCs only. Phones, tablets, Macs and Linux get a clear note and a way to send the link to a computer.
@@ -219,10 +220,11 @@ if(/^https:\/\//.test(download)){
  if(!/Windows/i.test(navigator.userAgent)){
   const phone=matchMedia('(pointer:coarse)').matches;
   const note=document.createElement('div');note.className='pcnote';
+  const mail=both('a','Nebo si nech poslat e-mail s odkazem a novinkami','Or get an e-mail with the link and news','newsLink');mail.href='odber/';
   note.append(
    both('strong',phone?'Jsi na mobilu?':'Nejsi na Windows?',phone?'On your phone?':'Not on Windows?'),
    both('p',phone?'Hra běží jen na počítači s Windows 10 nebo 11. Pošli si odkaz a stáhni ji tam.':'Hra běží jen na počítači s Windows 10 nebo 11. Na Macu ani Linuxu zatím ne.',phone?'The game runs only on Windows 10 or 11 PCs. Send yourself the link and download it there.':'The game runs only on Windows 10 or 11 PCs. Not on Mac or Linux yet.'),
-   sender());
+   sender(),mail);
   warn.replaceWith(note);
   const foot=document.createElement('div');foot.className='pcfoot';
   foot.append(both('span','Soubor'+(size&&' ('+size+')')+' spustíš jen na počítači s Windows.','This file'+(size&&' ('+size+')')+' runs only on a Windows PC.'),sender());

@@ -71,7 +71,7 @@
   ['#copy','Click: Copy website link'],
   ['.pcnote .sendLink','Click: Send link to PC (top)'],
   ['.pcfoot .sendLink','Click: Send link to PC (download)'],
-  ['.thanks a','Click: Support (after download)'],
+  ['.thanks a.btn','Click: Support (after download)'],
   ['a[href="#vyvoj"]','Click: Dev diary'],
   ['#letterSupport[aria-expanded="false"]','Click: Support (download)'],
   ['#pricing .tipLink','Click: Support (FAQ)'],
