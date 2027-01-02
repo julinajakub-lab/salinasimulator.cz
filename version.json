@@ -1,6 +1,6 @@
 {
-  "latest": "3.1.1",
+  "latest": "3.2.0",
   "download_url": "https://salinasimulator.cz/",
-  "notes_cs": "Hru teď můžeš hrát na celou obrazovku: F11 nebo Nastavení. Stáhni si ji prosím znovu z webu, uložená hra ti zůstane.",
-  "notes_en": "You can now play in full screen: F11 or Settings. Please download the game again from the website. Your save is kept."
+  "notes_cs": "Hra běží plynuleji, označníky ukazují, kde zastavit, a návěstidla mají šipky. Stáhni si ji prosím znovu z webu, uložená hra ti zůstane.",
+  "notes_en": "The game runs smoother, stop signs show where to stop and signals have arrows. Please download it again from the website. Your save is kept."
 }
